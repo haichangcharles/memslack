@@ -1,0 +1,4138 @@
+{
+ "workspace": {
+  "id": "W01",
+  "name": "MemSlack",
+  "domain": "memslack",
+  "iconColor": "#611f69",
+  "primaryUserId": "U_HAICHANG"
+ },
+ "users": [
+  {
+   "phone": "+86 138 0013 5824",
+   "pronouns": "he/him",
+   "timezone": "Asia/Shanghai",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "",
+    "text": "",
+    "expiresAt": null
+   },
+   "presence": "active",
+   "isBot": false,
+   "isAdmin": true,
+   "isExternal": false,
+   "deleted": false,
+   "displayName": "Haichang Li",
+   "title": "Founder & CEO",
+   "email": "haichang@memslack.com",
+   "id": "U_HAICHANG",
+   "name": "haichang",
+   "realName": "Haichang Li",
+   "avatarColor": "#7C3085"
+  },
+  {
+   "phone": "",
+   "pronouns": "she/her",
+   "timezone": "America/Los_Angeles",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "🏡",
+    "text": "Working remotely",
+    "expiresAt": null
+   },
+   "presence": "active",
+   "isBot": false,
+   "isAdmin": false,
+   "isExternal": false,
+   "deleted": false,
+   "displayName": "Alice Chen",
+   "title": "Staff Engineer",
+   "email": "alice@memslack.com",
+   "id": "U_ALICE",
+   "name": "alice",
+   "realName": "Alice Chen",
+   "avatarColor": "#4A90D9"
+  },
+  {
+   "phone": "",
+   "pronouns": "he/him",
+   "timezone": "America/New_York",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "",
+    "text": "",
+    "expiresAt": null
+   },
+   "presence": "active",
+   "isBot": false,
+   "isAdmin": false,
+   "isExternal": false,
+   "deleted": false,
+   "displayName": "Bob Park",
+   "title": "Engineering Lead",
+   "email": "bob@memslack.com",
+   "id": "U_BOB",
+   "name": "bob",
+   "realName": "Bob Park",
+   "avatarColor": "#3F8B6E"
+  },
+  {
+   "phone": "",
+   "pronouns": "she/her",
+   "timezone": "America/Chicago",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "",
+    "text": "",
+    "expiresAt": null
+   },
+   "presence": "away",
+   "isBot": false,
+   "isAdmin": false,
+   "isExternal": false,
+   "deleted": false,
+   "displayName": "Carol Diaz",
+   "title": "Head of Marketing",
+   "email": "carol@memslack.com",
+   "id": "U_CAROL",
+   "name": "carol",
+   "realName": "Carol Diaz",
+   "avatarColor": "#D1707F"
+  },
+  {
+   "phone": "",
+   "pronouns": "he/him",
+   "timezone": "America/Los_Angeles",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "📅",
+    "text": "In a meeting",
+    "expiresAt": null
+   },
+   "presence": "active",
+   "isBot": false,
+   "isAdmin": false,
+   "isExternal": false,
+   "deleted": false,
+   "displayName": "Dave Kim",
+   "title": "Product Designer",
+   "email": "dave@memslack.com",
+   "id": "U_DAVE",
+   "name": "dave",
+   "realName": "Dave Kim",
+   "avatarColor": "#E8912D"
+  },
+  {
+   "phone": "",
+   "pronouns": "",
+   "timezone": "Europe/Berlin",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "",
+    "text": "",
+    "expiresAt": null
+   },
+   "presence": "away",
+   "isBot": false,
+   "isAdmin": false,
+   "isExternal": true,
+   "deleted": false,
+   "displayName": "Frank Müller",
+   "title": "CTO @ Nordwind GmbH",
+   "email": "frank.mueller@nordwind-gmbh.de",
+   "id": "U_FRANK",
+   "name": "frank",
+   "realName": "Frank Müller",
+   "avatarColor": "#5D6DBE"
+  },
+  {
+   "phone": "",
+   "pronouns": "",
+   "timezone": "America/Los_Angeles",
+   "avatarUrl": null,
+   "status": {
+    "emoji": "",
+    "text": "",
+    "expiresAt": null
+   },
+   "presence": "active",
+   "isBot": true,
+   "isAdmin": false,
+   "isExternal": false,
+   "deleted": false,
+   "displayName": "Slackbot",
+   "title": "",
+   "email": "slackbot@memslack.com",
+   "id": "U_SLACKBOT",
+   "name": "slackbot",
+   "realName": "Slackbot",
+   "avatarColor": "#611f69"
+  }
+ ],
+ "channels": [
+  {
+   "id": "C_GENERAL",
+   "kind": "channel",
+   "name": "general",
+   "isPrivate": false,
+   "topic": "Company-wide announcements and work-based matters",
+   "description": "This is the one channel that will always include everyone. It is a great spot for announcements and team-wide conversations.",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_ALICE",
+    "U_BOB",
+    "U_CAROL",
+    "U_DAVE",
+    "U_FRANK"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1770856520065,
+   "isArchived": false,
+   "isGeneral": true,
+   "bookmarks": [
+    {
+     "id": "B0F76D2EB2214",
+     "label": "Company handbook",
+     "emoji": "📕",
+     "url": "https://example.com/handbook"
+    }
+   ]
+  },
+  {
+   "id": "C_ANNOUNCEMENTS",
+   "kind": "channel",
+   "name": "announcements",
+   "isPrivate": false,
+   "topic": "Release notes & milestones",
+   "description": "Releases, milestones and company news. Keep discussion in #general.",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_BOB",
+    "U_CAROL",
+    "U_ALICE",
+    "U_DAVE",
+    "U_FRANK"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1771720520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "C_ENGINEERING",
+   "kind": "channel",
+   "name": "engineering",
+   "isPrivate": false,
+   "topic": "Ship it",
+   "description": "Engineering discussion, incidents, standups and decisions.",
+   "memberIds": [
+    "U_BOB",
+    "U_ALICE",
+    "U_HAICHANG",
+    "U_DAVE"
+   ],
+   "createdBy": "U_BOB",
+   "createdAt": 1771288520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "C_MARKETING",
+   "kind": "channel",
+   "name": "marketing",
+   "isPrivate": false,
+   "topic": "Launch loading…",
+   "description": "Campaigns, content, launch planning and brand.",
+   "memberIds": [
+    "U_CAROL",
+    "U_BOB",
+    "U_DAVE",
+    "U_HAICHANG"
+   ],
+   "createdBy": "U_CAROL",
+   "createdAt": 1773448520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "C_DESIGN",
+   "kind": "channel",
+   "name": "design",
+   "isPrivate": false,
+   "topic": "Crafting the pixels",
+   "description": "Design crits, handoffs and Figma links.",
+   "memberIds": [
+    "U_DAVE",
+    "U_ALICE",
+    "U_HAICHANG"
+   ],
+   "createdBy": "U_DAVE",
+   "createdAt": 1774312520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "C_RANDOM",
+   "kind": "channel",
+   "name": "random",
+   "isPrivate": false,
+   "topic": "Anything but work",
+   "description": "A place for non-work banter, memes and important coffee discourse.",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_ALICE",
+    "U_BOB",
+    "U_CAROL",
+    "U_DAVE",
+    "U_FRANK"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1771029320065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "C_LEADERSHIP",
+   "kind": "channel",
+   "name": "leadership",
+   "isPrivate": true,
+   "topic": "Founders & leads",
+   "description": "Private channel for leadership planning and board prep.",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_BOB",
+    "U_CAROL"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1772584520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "D_ALICE",
+   "kind": "dm",
+   "name": "",
+   "isPrivate": true,
+   "topic": "",
+   "description": "",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_ALICE"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1776040520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "D_CAROL",
+   "kind": "dm",
+   "name": "",
+   "isPrivate": true,
+   "topic": "",
+   "description": "",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_CAROL"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1776472520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "D_FRANK",
+   "kind": "dm",
+   "name": "",
+   "isPrivate": true,
+   "topic": "",
+   "description": "",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_FRANK"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1779410120065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "D_SLACKBOT",
+   "kind": "dm",
+   "name": "",
+   "isPrivate": true,
+   "topic": "",
+   "description": "",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_SLACKBOT"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1770856520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  },
+  {
+   "id": "D_TRIO",
+   "kind": "group_dm",
+   "name": "",
+   "isPrivate": true,
+   "topic": "",
+   "description": "",
+   "memberIds": [
+    "U_HAICHANG",
+    "U_CAROL",
+    "U_DAVE"
+   ],
+   "createdBy": "U_HAICHANG",
+   "createdAt": 1777768520065,
+   "isArchived": false,
+   "isGeneral": false,
+   "bookmarks": []
+  }
+ ],
+ "messages": [
+  {
+   "id": "M029D13B4C863",
+   "channelId": "C_GENERAL",
+   "userId": "U_HAICHANG",
+   "text": "",
+   "ts": 1770856580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MBA5AC4CF6BBB",
+   "channelId": "C_GENERAL",
+   "userId": "U_ALICE",
+   "text": "",
+   "ts": 1770856580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB614646149AD",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": "",
+   "ts": 1770856580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MCE2313D22970",
+   "channelId": "C_RANDOM",
+   "userId": "U_HAICHANG",
+   "text": "",
+   "ts": 1771029380065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M7778E4FD1CEB",
+   "channelId": "C_RANDOM",
+   "userId": "U_ALICE",
+   "text": "",
+   "ts": 1771029380065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M812082FEC475",
+   "channelId": "C_RANDOM",
+   "userId": "U_BOB",
+   "text": "",
+   "ts": 1771029380065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB5985199FCFD",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "",
+   "ts": 1771288580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M627469B171D7",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "",
+   "ts": 1771288580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M7D29C2CA8308",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_HAICHANG",
+   "text": "",
+   "ts": 1771288580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MCC5F3AA1585F",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_HAICHANG",
+   "text": "",
+   "ts": 1771720580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MA0114F8FB61E",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_BOB",
+   "text": "",
+   "ts": 1771720580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MEDA795902C65",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_CAROL",
+   "text": "",
+   "ts": 1771720580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M953246827104",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_HAICHANG",
+   "text": "",
+   "ts": 1772584580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MD916E93A61C5",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_BOB",
+   "text": "",
+   "ts": 1772584580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M8B45D5131A3A",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_CAROL",
+   "text": "",
+   "ts": 1772584580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC8C154AD8615",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "",
+   "ts": 1773448580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M2D7D15604895",
+   "channelId": "C_MARKETING",
+   "userId": "U_BOB",
+   "text": "",
+   "ts": 1773448580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5E042A51CC92",
+   "channelId": "C_MARKETING",
+   "userId": "U_DAVE",
+   "text": "",
+   "ts": 1773448580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC0925CF4917C",
+   "channelId": "C_DESIGN",
+   "userId": "U_DAVE",
+   "text": "",
+   "ts": 1774312580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MA7CA7B9F18EC",
+   "channelId": "C_DESIGN",
+   "userId": "U_ALICE",
+   "text": "",
+   "ts": 1774312580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC873B81B7694",
+   "channelId": "C_DESIGN",
+   "userId": "U_HAICHANG",
+   "text": "",
+   "ts": 1774312580065,
+   "editedTs": null,
+   "subtype": "channel_join",
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MF49F011E8016",
+   "channelId": "C_GENERAL",
+   "userId": "U_HAICHANG",
+   "text": "*Welcome to the MemSlack HQ workspace!* :wave:\nA few ground rules so this place stays useful:\n- Default to public channels — DMs are where context goes to die\n- <#C_ANNOUNCEMENTS> is for releases and milestones only\n- Add your working hours and timezone to your profile\nThe handbook lives here: <https://example.com/handbook|Company handbook>. Questions go right here. Let's build :rocket:",
+   "ts": 1780016400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "wave",
+     "emoji": "👋",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB",
+      "U_CAROL",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_CAROL"
+     ]
+    },
+    {
+     "name": "rocket",
+     "emoji": "🚀",
+     "userIds": [
+      "U_BOB",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": true,
+   "pinnedBy": "U_HAICHANG"
+  },
+  {
+   "id": "M16A634B9BD7B",
+   "channelId": "D_SLACKBOT",
+   "userId": "U_SLACKBOT",
+   "text": "Hi, Slackbot here! :wave: You can ask me simple questions and I'll do my best to help. Try typing *help* to see what I can do — or just say hi.",
+   "ts": 1780016400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME100874BA80B",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "Welcome to #engineering. Standup is async — drop yours here by 10am your time.",
+   "ts": 1780018200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB1B220904719",
+   "channelId": "C_GENERAL",
+   "userId": "U_ALICE",
+   "text": "Happy to be here! :blush:",
+   "ts": 1780018320000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M993EC1B0A283",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": ":wave: hello everyone",
+   "ts": 1780018500000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M8DE452520967",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "*Standup* — yesterday: indexer batching; today: embedding cache; blockers: none",
+   "ts": 1780105200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M1907020B14C1",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_HAICHANG",
+   "text": "This channel is for release notes and milestones only — please keep discussion in <#C_GENERAL> :pray:",
+   "ts": 1780106400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MD6A503F64A79",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "Kicking off launch planning for June 24. Working name for the campaign:\n*\"Your team already said it. Memo remembers.\"*",
+   "ts": 1780106400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MFD58518FFF1C",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "Brand deck v1: <https://example.com/deck/launch-v1|Launch deck>",
+   "ts": 1780106700000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M2F4B122826EB",
+   "channelId": "C_GENERAL",
+   "userId": "U_CAROL",
+   "text": "Planning a small team offsite for early July. Two options on the table:\n1. Hangzhou — lakeside coworking, easy for <@U_HAICHANG>\n2. Seoul — Bob promises the food is worth the flight\nReact with :thumbsup: for Hangzhou or :fire: for Seoul",
+   "ts": 1780192800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 3,
+   "replyUserIds": [
+    "U_BOB",
+    "U_DAVE",
+    "U_CAROL"
+   ],
+   "lastReplyTs": 1780193400000,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_ALICE",
+      "U_HAICHANG"
+     ]
+    },
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_BOB",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC618DB865B74",
+   "channelId": "C_DESIGN",
+   "userId": "U_DAVE",
+   "text": "New here? Figma org lives at <https://example.com/figma|MemSlack Design>. Everything ships from the _Production_ page; everything else is sandbox.",
+   "ts": 1780192800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MBD7BBE8F84E2",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": "For the record, the food *is* worth the flight.",
+   "ts": 1780193040000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2F4B122826EB",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M1654FA6B27DC",
+   "channelId": "C_GENERAL",
+   "userId": "U_DAVE",
+   "text": "can we do both :sweat_smile:",
+   "ts": 1780193220000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2F4B122826EB",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M9C2BA54EB3D9",
+   "channelId": "C_GENERAL",
+   "userId": "U_CAROL",
+   "text": "Dave we are a seed-stage startup :joy:",
+   "ts": 1780193400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2F4B122826EB",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M1C8CF1006807",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Found why catch-up digests double-count edited messages. We key the dedupe map on `ts` instead of the message id:\n```ts\nconst seen = new Map<number, Digest>();\nfor (const m of messages) {\n  if (seen.has(m.ts)) continue; // collides after edits!\n  seen.set(m.ts, summarize(m));\n}\n```\nTwo edits landing in the same millisecond and the digest eats one of them. Fix is keying on `m.id`.",
+   "ts": 1780196400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "eyes",
+     "emoji": "👀",
+     "userIds": [
+      "U_BOB",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "bug",
+     "emoji": "🐛",
+     "userIds": [
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M0E190B3FE7F3",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "ouch, nice catch. How long has that been in prod?",
+   "ts": 1780197600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M92E6A9F7BA6B",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Since v0.3.2 :melting_face: about 3 weeks. Writing the regression test now.",
+   "ts": 1780197900000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M9ACBC89794AF",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "PR it today and we'll cherry-pick onto the release branch.",
+   "ts": 1780198800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "white_check_mark",
+     "emoji": "✅",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MAB20AF647856",
+   "channelId": "C_RANDOM",
+   "userId": "U_DAVE",
+   "text": "important: the office coffee machine has opinions. It refuses anyone who rushes it :coffee:",
+   "ts": 1780286400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "joy",
+     "emoji": "😂",
+     "userIds": [
+      "U_ALICE",
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M75F49D8CE304",
+   "channelId": "C_RANDOM",
+   "userId": "U_BOB",
+   "text": "it does not have opinions, it has a descaling error. but I respect the lore",
+   "ts": 1780287000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3A2861607289",
+   "channelId": "C_MARKETING",
+   "userId": "U_DAVE",
+   "text": "First pass at the landing hero — went with a split-screen before/after of a chaotic channel vs the digest. <https://example.com/figma/landing|Figma>",
+   "ts": 1780293600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart_eyes",
+     "emoji": "😍",
+     "userIds": [
+      "U_CAROL"
+     ]
+    },
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5A9A85FCE9CF",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_BOB",
+   "text": "*Memo v0.4.0* is live :rocket:\n- Catch-up digests for channels you've muted\n- Thread summarization is out of beta\n- 2x faster semantic search on large workspaces\n- Fixed digests occasionally citing deleted messages\nFull notes: <https://example.com/releases/0.4.0|Release notes>",
+   "ts": 1780300800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_HAICHANG",
+      "U_ALICE",
+      "U_CAROL",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "rocket",
+     "emoji": "🚀",
+     "userIds": [
+      "U_HAICHANG",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M80AE04536731",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_CAROL",
+   "text": "We crossed *1,000 signups* on the waitlist this morning :tada:",
+   "ts": 1780362000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "raised_hands",
+     "emoji": "🙌",
+     "userIds": [
+      "U_HAICHANG",
+      "U_BOB",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M8FF9A2D960A2",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "*Launch day run-of-show (draft)*\n- 6am PT: blog + changelog live\n- 7am: founder thread on X\n- 9am: Product Hunt push\n- 12pm: customer webinar with Nordwind\nPoke holes in the thread :point_up:",
+   "ts": 1780362000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 4,
+   "replyUserIds": [
+    "U_BOB",
+    "U_CAROL",
+    "U_HAICHANG",
+    "U_DAVE"
+   ],
+   "lastReplyTs": 1780362780000,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "rocket",
+     "emoji": "🚀",
+     "userIds": [
+      "U_BOB",
+      "U_DAVE",
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M09C519173EA2",
+   "channelId": "C_MARKETING",
+   "userId": "U_BOB",
+   "text": "9am PH is late — the algorithm rewards 12:01am PT launches. Ask anyone who's done it.",
+   "ts": 1780362240000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M8FF9A2D960A2",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M10AFDA002B8E",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "True, but we need EU awake for the webinar. Compromise: PH goes at 12:01am, everything else stays as scheduled.",
+   "ts": 1780362420000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M8FF9A2D960A2",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M854EA6946DD2",
+   "channelId": "C_MARKETING",
+   "userId": "U_HAICHANG",
+   "text": "Agreed. I'll record the PH first-comment video this week.",
+   "ts": 1780362600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M8FF9A2D960A2",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M39ED76D2D639",
+   "channelId": "C_MARKETING",
+   "userId": "U_DAVE",
+   "text": "I'll have launch-day assets (OG images, PH gallery) done by the 18th.",
+   "ts": 1780362780000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M8FF9A2D960A2",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MAB609C3089B0",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_DAVE",
+   "text": "Handoff: the new empty-state illustrations are in Figma and dev-ready. <https://example.com/figma/empty-states|Figma link>",
+   "ts": 1780365600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3BF96333E03E",
+   "channelId": "C_DESIGN",
+   "userId": "U_DAVE",
+   "text": "Exploring a calmer unread treatment — bold channel name only, no badge unless you're mentioned. Thoughts?",
+   "ts": 1780369200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thinking_face",
+     "emoji": "🤔",
+     "userIds": [
+      "U_ALICE",
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3DBC04BEB32A",
+   "channelId": "C_DESIGN",
+   "userId": "U_ALICE",
+   "text": "As a heavy user: badges for DMs, bold for channels. Mentions always badge.",
+   "ts": 1780371000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6C2B664C016E",
+   "channelId": "C_DESIGN",
+   "userId": "U_HAICHANG",
+   "text": "+1, that matches exactly how I triage.",
+   "ts": 1780371900000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M7E67E6700F66",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_HAICHANG",
+   "text": "Monthly numbers ahead of the board sync: burn $84k, runway 19 months at current spend. Deck: <https://example.com/board/may|May board deck>",
+   "ts": 1780444800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "white_check_mark",
+     "emoji": "✅",
+     "userIds": [
+      "U_BOB",
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M9D23E22B9FC0",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_BOB",
+   "text": "Eng headcount ask is in the deck appendix — one senior backend, one founding designer-engineer.",
+   "ts": 1780446600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MBE5341E72DBE",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": "Hiring update: the senior backend req is live. Referrals get a very sincere thank-you and a coffee :coffee: — JD here: <https://example.com/jobs/senior-backend|Senior Backend Engineer>",
+   "ts": 1780455600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "eyes",
+     "emoji": "👀",
+     "userIds": [
+      "U_ALICE",
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MF3A894854A75",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": "Also: we collapsed interviews into a single 2-hour loop. Feedback on the new format welcome.",
+   "ts": 1780455780000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M2772819F8617",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "Decision time on live updates for the pilot: stick with long-polling or move to websockets? Opinions in the thread please :speech_balloon:",
+   "ts": 1780466400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 5,
+   "replyUserIds": [
+    "U_ALICE",
+    "U_DAVE",
+    "U_BOB"
+   ],
+   "lastReplyTs": 1780467360000,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "eyes",
+     "emoji": "👀",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    },
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MBD03D2C1D094",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Websockets. Polling at Nordwind's scale means ~80 clients hammering `/changes` every 2 seconds. We already saw the p95 spike in the load test.",
+   "ts": 1780466640000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2772819F8617",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME6E62F8C302F",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_DAVE",
+   "text": "From the UX side: typing indicators and presence feel dead on 2s polling. The whole product is supposed to feel _alive_.",
+   "ts": 1780466820000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2772819F8617",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M57373DFE2174",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "Counterpoint: their IT proxies everything. If websockets get blocked we need a fallback anyway, so we're maintaining both paths either way.",
+   "ts": 1780467000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2772819F8617",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M7F750E7113E7",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Sure, but fallback ≠ default. `ws` with an SSE fallback covers 99% of clients and the code stays simple.",
+   "ts": 1780467180000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2772819F8617",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_BOB",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC36BE8DDCA30",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "Sold. Websockets by default, SSE fallback. I'll write the ADR :memo:",
+   "ts": 1780467360000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2772819F8617",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M49B87A129485",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "ADR-007 is up: <https://example.com/adr/007|Realtime transport>. Speak now or forever hold your reconnect loops.",
+   "ts": 1780473600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "joy",
+     "emoji": "😂",
+     "userIds": [
+      "U_ALICE",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "white_check_mark",
+     "emoji": "✅",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5B9E6E6E5AEE",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "From a beta user this morning:\n> I stopped dreading Mondays. I read the weekend digest with my coffee and I'm caught up in four minutes.\nThis is the launch story. Not features — *time back*.",
+   "ts": 1780542000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_HAICHANG",
+      "U_DAVE",
+      "U_BOB"
+     ]
+    },
+    {
+     "name": "100",
+     "emoji": "💯",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5BF98532BDD4",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_HAICHANG",
+   "text": "Milestone: the SOC 2 Type I audit kicked off today. Boring but existential :lock:",
+   "ts": 1780552800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "white_check_mark",
+     "emoji": "✅",
+     "userIds": [
+      "U_BOB",
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M617EBBE6DE46",
+   "channelId": "C_DESIGN",
+   "userId": "U_DAVE",
+   "text": "Tokens PR is up — every hardcoded hex replaced with semantic variables. 214 files :sob:",
+   "ts": 1780552800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "clap",
+     "emoji": "👏",
+     "userIds": [
+      "U_ALICE"
+     ]
+    },
+    {
+     "name": "sob",
+     "emoji": "😭",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC0C71818FF6F",
+   "channelId": "C_RANDOM",
+   "userId": "U_ALICE",
+   "text": "weekend plans: absolutely nothing, and I have never been more excited",
+   "ts": 1780567200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "100",
+     "emoji": "💯",
+     "userIds": [
+      "U_CAROL",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M4E50C930B042",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Vector store migration plan is in the doc — tl;dr dual-write for a week, backfill, then flip reads. <https://example.com/docs/vector-migration|Migration doc>",
+   "ts": 1780624800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M27A329760D44",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Volunteer needed to babysit the backfill job Thursday night. I'll provide virtual pizza :pizza:",
+   "ts": 1780625100000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "raised_hands",
+     "emoji": "🙌",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6588542CA170",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_CAROL",
+   "text": "Heads up: Threadly announced a $12M Series A this morning. Expect press questions about the space heating up.",
+   "ts": 1780635600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "eyes",
+     "emoji": "👀",
+     "userIds": [
+      "U_HAICHANG",
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M702F1CE79096",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_HAICHANG",
+   "text": "Honestly, good for the category. We win on depth of memory, not feature count. Let's stay boring and ship.",
+   "ts": 1780636800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "100",
+     "emoji": "💯",
+     "userIds": [
+      "U_BOB",
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M08071D0D3ED9",
+   "channelId": "C_GENERAL",
+   "userId": "U_HAICHANG",
+   "text": "Weekly numbers :chart_with_upwards_trend:\n- Beta workspaces: *47* (+9)\n- WAU: *312*\n- Catch-up digests generated: *4,120*\nRetention is the story — the 6-week curve is flattening at 41%.",
+   "ts": 1780642800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB",
+      "U_CAROL"
+     ]
+    },
+    {
+     "name": "100",
+     "emoji": "💯",
+     "userIds": [
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "raised_hands",
+     "emoji": "🙌",
+     "userIds": [
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5D9727A1046C",
+   "channelId": "C_GENERAL",
+   "userId": "U_HAICHANG",
+   "text": "Full dashboard: <https://example.com/metrics|Metabase>. Ping <@U_CAROL> if you need access.",
+   "ts": 1780642920000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3BC79ED74267",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_DAVE",
+   "text": "I'll take the first shift :saluting_face:",
+   "ts": 1780707600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MA48EF98E7B6B",
+   "channelId": "C_DESIGN",
+   "userId": "U_DAVE",
+   "text": "Digest card v3: tightened line-height, moved the timestamp into the meta row. Before/after here: <https://example.com/figma/digest-v3|Figma>",
+   "ts": 1780711200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart_eyes",
+     "emoji": "😍",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    },
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M712B78D46BD3",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_BOB",
+   "text": "*Memo v0.4.1* — hotfix for the websocket reconnect loop on flaky networks.",
+   "ts": 1780714800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_ALICE",
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M1EB2A1AE9095",
+   "channelId": "C_RANDOM",
+   "userId": "U_CAROL",
+   "text": "lunch poll: pizza or noodles? this decides nothing, I just like data :pizza:",
+   "ts": 1780722000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "pizza",
+     "emoji": "🍕",
+     "userIds": [
+      "U_DAVE",
+      "U_BOB"
+     ]
+    },
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M9118AFCB263B",
+   "channelId": "C_MARKETING",
+   "userId": "U_BOB",
+   "text": "Eng will have the public changelog auto-generating off release tags by launch. One less manual step.",
+   "ts": 1780729200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "raised_hands",
+     "emoji": "🙌",
+     "userIds": [
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5B21506BBE28",
+   "channelId": "D_FRANK",
+   "userId": "U_FRANK",
+   "text": "Hello Haichang — thank you for the kickoff materials. Our IT team has reviewed the deployment checklist.",
+   "ts": 1780729200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME19DA88A1894",
+   "channelId": "D_FRANK",
+   "userId": "U_HAICHANG",
+   "text": "Great to hear, Frank. Any blockers from their side?",
+   "ts": 1780730400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M614DCD3DDE83",
+   "channelId": "D_FRANK",
+   "userId": "U_FRANK",
+   "text": "Two questions:\n1. Can Memo run fully inside our VPC? Data residency in the EU is a hard requirement.\n2. Does the SSO integration support our Keycloak setup (SAML 2.0)?",
+   "ts": 1780731600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MD40ED3AA60B3",
+   "channelId": "D_FRANK",
+   "userId": "U_HAICHANG",
+   "text": "1. Yes — the pilot deploys into your VPC and embeddings never leave it. Architecture overview: <https://example.com/docs/vpc-deploy|Deployment guide>\n2. SAML 2.0 is supported and Keycloak is in our test matrix. I'll confirm the exact configuration with engineering this week.",
+   "ts": 1780732800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M835CAC28FDF3",
+   "channelId": "D_FRANK",
+   "userId": "U_FRANK",
+   "text": "Excellent. That addresses our main concerns.",
+   "ts": 1780733700000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "handshake",
+     "emoji": "🤝",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M15D513F349CC",
+   "channelId": "C_GENERAL",
+   "userId": "U_DAVE",
+   "text": "PSA: I am renaming our Figma project from _Untitled (Copy) (Copy)_ to something less embarrassing. Links will not break, I promise.",
+   "ts": 1780795800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "joy",
+     "emoji": "😂",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB"
+     ]
+    },
+    {
+     "name": "pray",
+     "emoji": "🙏",
+     "userIds": [
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MCFA2C9B41204",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "Pricing page copy review today at 2pm — <@U_HAICHANG> can you join for the enterprise tier section?",
+   "ts": 1780797600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MEA2D0C19827D",
+   "channelId": "C_MARKETING",
+   "userId": "U_HAICHANG",
+   "text": "Accepted. Bringing strong opinions about the word _bespoke_ :joy:",
+   "ts": 1780798500000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "joy",
+     "emoji": "😂",
+     "userIds": [
+      "U_CAROL",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB66CF90DA436",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "Backfill is done. 38M embeddings migrated, zero drops. Alice's dual-write plan worked perfectly :100:",
+   "ts": 1780815600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_HAICHANG",
+      "U_ALICE",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "100",
+     "emoji": "💯",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M67A6B39EE94B",
+   "channelId": "D_TRIO",
+   "userId": "U_CAROL",
+   "text": "ok brain trust — launch tagline. Current candidates:\n- _Never catch up again._\n- _Your team's memory._\n- _Slack faster._ (legal said no)",
+   "ts": 1780819200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "joy",
+     "emoji": "😂",
+     "userIds": [
+      "U_DAVE",
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6D4FB3F807B4",
+   "channelId": "D_TRIO",
+   "userId": "U_DAVE",
+   "text": "\"Never catch up again\" reads two ways and one of them is bad :sweat_smile:",
+   "ts": 1780819500000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M727CC77AD12C",
+   "channelId": "D_TRIO",
+   "userId": "U_HAICHANG",
+   "text": "ha — true. \"Your team's memory\" is the product in three words",
+   "ts": 1780819620000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MBE4492A1D877",
+   "channelId": "D_TRIO",
+   "userId": "U_CAROL",
+   "text": "agreed, it's also the safest. Dave can you mock the hero with it?",
+   "ts": 1780819800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5CE18FB80C96",
+   "channelId": "D_TRIO",
+   "userId": "U_DAVE",
+   "text": "on it, give me an hour",
+   "ts": 1780819920000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME57D9460EB01",
+   "channelId": "D_TRIO",
+   "userId": "U_DAVE",
+   "text": "<https://example.com/figma/hero-tagline|hero with the new tagline> — the kerning gods smiled today",
+   "ts": 1780824600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_CAROL",
+      "U_HAICHANG"
+     ]
+    },
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MEBF6439C064A",
+   "channelId": "D_TRIO",
+   "userId": "U_CAROL",
+   "text": "ship it. adding to the deck",
+   "ts": 1780825200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M4817BFCFA9FE",
+   "channelId": "D_TRIO",
+   "userId": "U_HAICHANG",
+   "text": "love it — this is the one :raised_hands:",
+   "ts": 1780825260000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "blush",
+     "emoji": "😊",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3D6A331E559A",
+   "channelId": "C_RANDOM",
+   "userId": "U_FRANK",
+   "text": "Greetings from Hamburg — it is raining sideways again :sweat_smile:",
+   "ts": 1780880400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_CAROL"
+     ]
+    },
+    {
+     "name": "sob",
+     "emoji": "😭",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M0F6ACDBAF799",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_CAROL",
+   "text": "Launch date is official: *June 24*. Mark your calendars :calendar:",
+   "ts": 1780884000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_DAVE",
+      "U_BOB"
+     ]
+    },
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_HAICHANG",
+      "U_ALICE"
+     ]
+    },
+    {
+     "name": "raised_hands",
+     "emoji": "🙌",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME9C8694EE5DD",
+   "channelId": "D_CAROL",
+   "userId": "U_CAROL",
+   "text": "got 10 min for the TechCrunch quote? two drafts, very different vibes",
+   "ts": 1780884000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M0265966CE2CB",
+   "channelId": "D_CAROL",
+   "userId": "U_HAICHANG",
+   "text": "shoot",
+   "ts": 1780884300000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MEF25D9424035",
+   "channelId": "D_CAROL",
+   "userId": "U_CAROL",
+   "text": "Draft A:\n> Teams don't have a knowledge problem, they have a memory problem. Memo gives your workspace a memory.\nDraft B is spicier — will send after coffee :coffee:",
+   "ts": 1780884360000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6D76204E74FC",
+   "channelId": "D_CAROL",
+   "userId": "U_HAICHANG",
+   "text": "A is the one. Save spicy for the launch thread :fire:",
+   "ts": 1780884900000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MA4D3E18C899A",
+   "channelId": "D_CAROL",
+   "userId": "U_CAROL",
+   "text": "knew it :joy: sending to the reporter now",
+   "ts": 1780884960000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M22DAD9F5D588",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_HAICHANG",
+   "text": "Quietly amazed that I can search _\"that thing Frank said about SSO\"_ and Memo just finds it. We are building something real here.",
+   "ts": 1780887600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M51625195EA73",
+   "channelId": "C_DESIGN",
+   "userId": "U_ALICE",
+   "text": "Implemented the empty states from Dave's handoff — the little :sparkles: animation on your first digest is genuinely delightful.",
+   "ts": 1780902000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M4A14CF140611",
+   "channelId": "C_DESIGN",
+   "userId": "U_DAVE",
+   "text": "delight is a feature :sparkles:",
+   "ts": 1780903200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart",
+     "emoji": "❤️",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5B1FC660D8C7",
+   "channelId": "C_MARKETING",
+   "userId": "U_DAVE",
+   "text": "OG image A/B candidates are in Figma — vote with :thumbsup: on the frame you prefer.",
+   "ts": 1780905600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_CAROL",
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M80C835084650",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "Waitlist email is drafted — sending the \"you're in\" batch on Thursday. 1,200 seats.",
+   "ts": 1780966800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_HAICHANG",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M4AEA1390E5BF",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_HAICHANG",
+   "text": "Nordwind contract countersigned. 80 seats, 6-month pilot, auto-renews. First real revenue :smiling_face_with_tear:",
+   "ts": 1780966800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_BOB",
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MF387486F5656",
+   "channelId": "C_GENERAL",
+   "userId": "U_CAROL",
+   "text": "Press alert — TechCrunch wants a founder quote about AI-native collaboration by Friday. <@U_HAICHANG> I'll draft something and send it over.",
+   "ts": 1780970400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M7E9D812DEDCC",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "Reminder: the digest dedupe fix ships in 0.5.0 — release notes draft goes to <#C_ANNOUNCEMENTS> once rc1 is cut.",
+   "ts": 1780970400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME4B0FA6E1A8F",
+   "channelId": "C_GENERAL",
+   "userId": "U_HAICHANG",
+   "text": "> AI-native collaboration\nstill feels strange to see our pitch in someone else's words :smiling_face_with_tear:",
+   "ts": 1780970700000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M95CEC2020B3B",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_HAICHANG",
+   "text": "We signed our first paid pilot — Nordwind GmbH, 80 seats :handshake:",
+   "ts": 1781053200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB",
+      "U_CAROL",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "100",
+     "emoji": "💯",
+     "userIds": [
+      "U_BOB"
+     ]
+    },
+    {
+     "name": "clap",
+     "emoji": "👏",
+     "userIds": [
+      "U_CAROL"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M0D7929DA9250",
+   "channelId": "D_ALICE",
+   "userId": "U_HAICHANG",
+   "text": "morning! got 15 min today to talk through the indexer? want your read before I promise anything to Nordwind",
+   "ts": 1781053200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "raised_hands",
+     "emoji": "🙌",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    },
+    {
+     "name": "ok_hand",
+     "emoji": "👌",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3802543FE961",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": "sure, 11:30 your time?",
+   "ts": 1781053500000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB52A159E0E95",
+   "channelId": "D_ALICE",
+   "userId": "U_HAICHANG",
+   "text": "perfect :thumbsup:",
+   "ts": 1781053560000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M2B0DC530AA84",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": "Reminder: prod deploy freeze starts Thursday 6pm ET while we migrate the vector store. Plan accordingly.",
+   "ts": 1781071200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 2,
+   "replyUserIds": [
+    "U_ALICE",
+    "U_BOB"
+   ],
+   "lastReplyTs": 1781071620000,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "white_check_mark",
+     "emoji": "✅",
+     "userIds": [
+      "U_ALICE",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "saluting_face",
+     "emoji": "🫡",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MA1CFF4F587BF",
+   "channelId": "D_FRANK",
+   "userId": "U_FRANK",
+   "text": "Kickoff confirmed for Wednesday 09:00 CET. Our core team of 12 will join; the wider rollout follows if week one goes well.",
+   "ts": 1781071200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6EECBEDA673F",
+   "channelId": "C_GENERAL",
+   "userId": "U_ALICE",
+   "text": "Does the freeze cover the staging cluster too?",
+   "ts": 1781071440000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2B0DC530AA84",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC4BF07FC0726",
+   "channelId": "C_GENERAL",
+   "userId": "U_BOB",
+   "text": "Staging is fine — prod only.",
+   "ts": 1781071620000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": "M2B0DC530AA84",
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MC23117EFBF19",
+   "channelId": "D_FRANK",
+   "userId": "U_HAICHANG",
+   "text": "Perfect — we'll have the workspace provisioned by Tuesday EOD. Looking forward to it.",
+   "ts": 1781071800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M55C08FD5C964",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_DAVE",
+   "text": "Anyone else seeing the composer flash on channel switch in staging? Repros about 1 in 5 for me.",
+   "ts": 1781078400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MCD72CF8FFE0B",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "Repro'd. It's the draft restore racing the focus call — fix is a one-liner, on it.",
+   "ts": 1781079000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "pray",
+     "emoji": "🙏",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M948D74C3E5CD",
+   "channelId": "C_RANDOM",
+   "userId": "U_BOB",
+   "text": "My kid asked what I do and I said \"I help computers remember meetings\" and she said \"that's it?\"",
+   "ts": 1781082000000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "joy",
+     "emoji": "😂",
+     "userIds": [
+      "U_ALICE",
+      "U_CAROL",
+      "U_DAVE",
+      "U_HAICHANG"
+     ]
+    },
+    {
+     "name": "sob",
+     "emoji": "😭",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MF7409E327673",
+   "channelId": "C_GENERAL",
+   "userId": "U_ALICE",
+   "text": "Morning all — heads up that I'm remote this week, overlap hours 9am–1pm PT :house:",
+   "ts": 1781139600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB4952DD648A6",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": "follow-up from yesterday — wrote up the sharding options: <https://example.com/docs/sharding|doc>. tl;dr option B, boring and proven",
+   "ts": 1781146800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MB431FFD1DC78",
+   "channelId": "D_ALICE",
+   "userId": "U_HAICHANG",
+   "text": "boring and proven is our brand :joy:",
+   "ts": 1781147400000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M748C8FED7F7B",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": ":joy: exactly",
+   "ts": 1781147520000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M7B1F3BE6573B",
+   "channelId": "C_MARKETING",
+   "userId": "U_CAROL",
+   "text": "PH hunter confirmed :white_check_mark: Also got a yes on the newsletter sponsorship — 40k devs.",
+   "ts": 1781157600000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M976D13BE5B4D",
+   "channelId": "D_CAROL",
+   "userId": "U_CAROL",
+   "text": "TC piece runs Thursday. They kept the quote word for word :white_check_mark:",
+   "ts": 1781161200000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6D0EE713E253",
+   "channelId": "C_LEADERSHIP",
+   "userId": "U_CAROL",
+   "text": "Drafting the comp band doc this week — can you both review before I share it with the team?",
+   "ts": 1781164800000,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "thumbsup",
+     "emoji": "👍",
+     "userIds": [
+      "U_HAICHANG",
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MED634A970750",
+   "channelId": "D_FRANK",
+   "userId": "U_FRANK",
+   "text": "A quick note after this morning's kickoff: the team is impressed. The standup summary saved our PM thirty minutes before lunch. A strong start :thumbsup:",
+   "ts": 1781210120065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "ME8DDA08294FE",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_BOB",
+   "text": "*Memo v0.5.0-rc1* is on staging. Bug bash tomorrow 10am ET — everyone invited, prizes for the gnarliest find :bug:",
+   "ts": 1781212520065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "eyes",
+     "emoji": "👀",
+     "userIds": [
+      "U_ALICE",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "bug",
+     "emoji": "🐛",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5EEAB978C2F7",
+   "channelId": "C_GENERAL",
+   "userId": "U_HAICHANG",
+   "text": "Team — the Nordwind pilot kickoff went great this morning. Frank's team had Memo summarizing their standup channel within the hour :tada: Details in <#C_ANNOUNCEMENTS> later today.",
+   "ts": 1781216720065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB",
+      "U_CAROL",
+      "U_DAVE"
+     ]
+    },
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MD650998B87B1",
+   "channelId": "C_MARKETING",
+   "userId": "U_DAVE",
+   "text": "Launch teaser GIF is done. Six seconds, no sound, pure dopamine. <https://example.com/teaser|Preview>",
+   "ts": 1781218520065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "heart_eyes",
+     "emoji": "😍",
+     "userIds": [
+      "U_CAROL"
+     ]
+    },
+    {
+     "name": "rocket",
+     "emoji": "🚀",
+     "userIds": [
+      "U_HAICHANG"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M330169B579A3",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": "btw the rc1 perf numbers are up in <#C_ENGINEERING> — really happy with the search latency",
+   "ts": 1781218820065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M9CEE542CE94F",
+   "channelId": "D_ALICE",
+   "userId": "U_HAICHANG",
+   "text": "saw them — incredible work. that 31% is going straight into the launch post",
+   "ts": 1781219120065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "blush",
+     "emoji": "😊",
+     "userIds": [
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M1F5B00D69B3E",
+   "channelId": "C_RANDOM",
+   "userId": "U_CAROL",
+   "text": ":tada:",
+   "ts": 1781220020065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "tada",
+     "emoji": "🎉",
+     "userIds": [
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M6F6888E09B01",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "rc1 perf numbers are in: cold boot 412ms → 287ms, search p95 down 31% :chart_with_upwards_trend:",
+   "ts": 1781220800065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "fire",
+     "emoji": "🔥",
+     "userIds": [
+      "U_BOB",
+      "U_DAVE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M350F51DEA4B6",
+   "channelId": "C_RANDOM",
+   "userId": "U_DAVE",
+   "text": "carol knows something we don't",
+   "ts": 1781221520065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "eyes",
+     "emoji": "👀",
+     "userIds": [
+      "U_ALICE",
+      "U_BOB"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M4C9BB03CF3A5",
+   "channelId": "C_GENERAL",
+   "userId": "U_DAVE",
+   "text": "office plant status: still alive, day 12 :palm_tree:",
+   "ts": 1781221820065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [
+    {
+     "name": "clap",
+     "emoji": "👏",
+     "userIds": [
+      "U_CAROL",
+      "U_ALICE"
+     ]
+    }
+   ],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M84BA5083514E",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "<@U_HAICHANG> we need your call on SSO scope for Nordwind before the bug bash — SAML only, or SAML + OIDC? It's blocking the auth branch.",
+   "ts": 1781222240065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MA3F709F0D2AC",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "+1, that's the last open item on the pilot checklist :white_check_mark:",
+   "ts": 1781223620065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MCF5E60A07950",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": "one thing before your EOD: Bob needs your SSO decision, it's blocking the auth branch",
+   "ts": 1781224040065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M554BA856FA5C",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": "no rush if you're in meetings — just don't let it slip to tomorrow :pray:",
+   "ts": 1781224160065,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MBB8ED3DD3F51",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_BOB",
+   "text": "<@U_HAICHANG> morning — the SSO branch is green and waiting on your review. Diff is small, mostly config: `auth/saml.ts`",
+   "ts": 1781226093964,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M617240262CE5",
+   "channelId": "C_ENGINEERING",
+   "userId": "U_ALICE",
+   "text": "+1, once that lands I can cut rc2 today :crossed_fingers:",
+   "ts": 1781226095004,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "MEDE839718ED2",
+   "channelId": "C_RANDOM",
+   "userId": "U_DAVE",
+   "text": "day 13 update: the office plant has produced a *new leaf* :seedling: morale is up 200%",
+   "ts": 1781226096026,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M5073EDBE267F",
+   "channelId": "C_ANNOUNCEMENTS",
+   "userId": "U_CAROL",
+   "text": "*Launch update*: TechCrunch piece is confirmed for Thursday 9am PT :tada: Press kit in the handbook.",
+   "ts": 1781226097064,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  },
+  {
+   "id": "M3B83E2758C50",
+   "channelId": "D_ALICE",
+   "userId": "U_ALICE",
+   "text": "morning! quick sync at 9:30 about the rc2 checklist? I have 20 min before the Nordwind call",
+   "ts": 1781226098097,
+   "editedTs": null,
+   "subtype": null,
+   "threadRootId": null,
+   "replyCount": 0,
+   "replyUserIds": [],
+   "lastReplyTs": null,
+   "alsoSentToChannel": false,
+   "reactions": [],
+   "files": [],
+   "isPinned": false,
+   "pinnedBy": null
+  }
+ ],
+ "readStates": {
+  "U_HAICHANG": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 1781225539853,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 1781226097064,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 1781226095004,
+    "mentionCount": 0
+   },
+   "C_MARKETING": {
+    "channelId": "C_MARKETING",
+    "lastReadTs": 1781218520065,
+    "mentionCount": 0
+   },
+   "C_DESIGN": {
+    "channelId": "C_DESIGN",
+    "lastReadTs": 1780903200000,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 1781226096026,
+    "mentionCount": 0
+   },
+   "C_LEADERSHIP": {
+    "channelId": "C_LEADERSHIP",
+    "lastReadTs": 1781164800000,
+    "mentionCount": 0
+   },
+   "D_ALICE": {
+    "channelId": "D_ALICE",
+    "lastReadTs": 1781226098097,
+    "mentionCount": 0
+   },
+   "D_CAROL": {
+    "channelId": "D_CAROL",
+    "lastReadTs": 1781161200000,
+    "mentionCount": 0
+   },
+   "D_FRANK": {
+    "channelId": "D_FRANK",
+    "lastReadTs": 1781210120065,
+    "mentionCount": 0
+   },
+   "D_SLACKBOT": {
+    "channelId": "D_SLACKBOT",
+    "lastReadTs": 1780016400000,
+    "mentionCount": 0
+   },
+   "D_TRIO": {
+    "channelId": "D_TRIO",
+    "lastReadTs": 1780825260000,
+    "mentionCount": 0
+   }
+  },
+  "U_ALICE": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 1781221820065,
+    "mentionCount": 0
+   },
+   "D_ALICE": {
+    "channelId": "D_ALICE",
+    "lastReadTs": 1781226098097,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 1781226095004,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   }
+  },
+  "U_BOB": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 1781226093964,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   }
+  },
+  "U_CAROL": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 1781226097064,
+    "mentionCount": 0
+   }
+  },
+  "U_DAVE": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 1781221820065,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 1781226096026,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "D_TRIO": {
+    "channelId": "D_TRIO",
+    "lastReadTs": 1780825260000,
+    "mentionCount": 0
+   }
+  },
+  "U_FRANK": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   }
+  },
+  "U_SLACKBOT": {
+   "C_GENERAL": {
+    "channelId": "C_GENERAL",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ENGINEERING": {
+    "channelId": "C_ENGINEERING",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_RANDOM": {
+    "channelId": "C_RANDOM",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   },
+   "C_ANNOUNCEMENTS": {
+    "channelId": "C_ANNOUNCEMENTS",
+    "lastReadTs": 0,
+    "mentionCount": 0
+   }
+  }
+ },
+ "saved": {
+  "U_HAICHANG": [
+   {
+    "messageId": "M6F6888E09B01",
+    "savedAt": 1781220920065,
+    "state": "in_progress"
+   },
+   {
+    "messageId": "M5EEAB978C2F7",
+    "savedAt": 1781220920065,
+    "state": "in_progress"
+   },
+   {
+    "messageId": "MB431FFD1DC78",
+    "savedAt": 1781227959322,
+    "state": "in_progress"
+   }
+  ]
+ },
+ "drafts": {
+  "U_HAICHANG": []
+ }
+}

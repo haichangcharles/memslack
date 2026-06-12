@@ -1,0 +1,74 @@
+/* ============================================================
+   MemSlack design tokens — Slack "Aubergine" default theme.
+   Every component MUST use these variables, never raw colors.
+   ============================================================ */
+:root {
+  /* type */
+  --ms-font: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+  --ms-mono: 'SF Mono', SFMono-Regular, Monaco, Menlo, Consolas, 'Courier New', monospace;
+  --ms-msg-size: 15px;
+  --ms-msg-lh: 1.46668;
+
+  /* aubergine chrome (frame, rail, top bar, sidebar) */
+  --ms-frame-bg: #3a0e3c;
+  --ms-frame-bg-deep: #2c0a2e;
+  --ms-sidebar-bg: #3f0e40;
+  --ms-chrome-hover: rgba(255, 255, 255, 0.1);
+  --ms-chrome-active: rgba(255, 255, 255, 0.2);
+  --ms-chrome-text: #ffffff;
+  --ms-chrome-text-dim: rgba(255, 255, 255, 0.7);
+  --ms-sidebar-text: #cfc3cf;
+  --ms-sidebar-text-active: #ffffff;
+  --ms-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --ms-sidebar-selected: #1164a3;
+  --ms-search-pill: rgba(255, 255, 255, 0.18);
+  --ms-search-pill-hover: rgba(255, 255, 255, 0.26);
+
+  /* content card */
+  --ms-content-bg: #ffffff;
+  --ms-content-radius: 6px;
+  --ms-text: #1d1c1d;
+  --ms-text-secondary: #616061;
+  --ms-text-tertiary: #868686;
+  --ms-border: rgba(29, 28, 29, 0.13);
+  --ms-border-strong: rgba(29, 28, 29, 0.3);
+  --ms-hover: rgba(29, 28, 29, 0.04);
+  --ms-hover-strong: rgba(29, 28, 29, 0.08);
+
+  /* semantic */
+  --ms-link: #1264a3;
+  --ms-link-hover: #0b4c8c;
+  --ms-blue: #1264a3;
+  --ms-blue-bg: rgba(29, 155, 209, 0.1);
+  --ms-green: #007a5a;
+  --ms-green-hover: #148567;
+  --ms-red: #e01e5a;
+  --ms-badge: #cd2553;
+  --ms-presence: #2bac76;
+  --ms-yellow-hl: rgba(242, 199, 68, 0.3);
+  --ms-self-mention-bg: #fbf3da;
+  --ms-new-line: #eb4d5c;
+
+  /* message extras */
+  --ms-code-bg: rgba(29, 28, 29, 0.04);
+  --ms-code-border: rgba(29, 28, 29, 0.13);
+  --ms-code-text: #e01e5a;
+  --ms-reaction-bg: #efefef;
+  --ms-reaction-bg-hover: #ffffff;
+  --ms-reaction-active-bg: #e8f5fa;
+  --ms-reaction-active-border: rgba(18, 100, 163, 1);
+
+  /* elevation */
+  --ms-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --ms-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --ms-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.35);
+  --ms-overlay: rgba(29, 28, 29, 0.7);
+
+  /* layout */
+  --ms-topbar-h: 44px;
+  --ms-rail-w: 70px;
+  --ms-sidebar-w: 260px;
+  --ms-channel-header-h: 49px;
+  --ms-right-panel-w: 400px;
+}

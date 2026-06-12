@@ -1,0 +1,90 @@
+/* Thread panel — spec/thread-panel.md */
+.tp {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.tp-header {
+  height: 49px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 16px;
+  border-bottom: 1px solid var(--ms-border);
+}
+.tp-title {
+  font-size: 18px;
+  font-weight: 900;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+.tp-channel {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--ms-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tp-channel:hover {
+  color: var(--ms-link);
+  text-decoration: underline;
+}
+
+.tp-body {
+  flex: 1;
+  min-height: 0;
+  padding: 12px 0 8px;
+}
+
+.tp-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 20px;
+}
+.tp-divider-count {
+  font-size: 13px;
+  color: var(--ms-text-secondary);
+  white-space: nowrap;
+}
+.tp-divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--ms-border);
+}
+
+.tp-composer {
+  flex: none;
+  padding: 0 16px 4px;
+}
+.tp-typing {
+  height: 16px;
+  font-size: 12px;
+  color: var(--ms-text-secondary);
+  padding: 1px 4px 2px;
+}
+
+.tp-loading {
+  padding: 16px 20px;
+}
+.tp-shimmer {
+  height: 14px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--ms-hover) 25%, var(--ms-hover-strong) 50%, var(--ms-hover) 75%);
+  background-size: 200% 100%;
+  animation: tp-shimmer 1.2s infinite;
+  margin-bottom: 10px;
+}
+.tp-shimmer--short {
+  width: 60%;
+}
+@keyframes tp-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}

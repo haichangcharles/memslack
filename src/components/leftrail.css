@@ -1,0 +1,395 @@
+/* LeftRail — 70px icon rail on the aubergine frame. Prefix: lr- */
+
+.lr-rail {
+  width: var(--ms-rail-w);
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 12px;
+  color: var(--ms-chrome-text);
+  user-select: none;
+}
+
+.lr-anchor {
+  position: relative;
+}
+
+.lr-spacer {
+  flex: 1;
+}
+
+/* shared keyboard focus ring on the dark frame */
+.lr-focusable:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--ms-frame-bg), 0 0 0 4px var(--ms-chrome-text);
+}
+
+/* ---------- workspace switcher button ---------- */
+.lr-ws-anchor {
+  margin: 4px 0 16px;
+}
+.lr-ws-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 36px;
+  text-transform: uppercase;
+  color: var(--ms-chrome-text);
+  transition: box-shadow 100ms ease, transform 100ms ease;
+}
+.lr-ws-btn:hover {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+  transform: scale(1.04);
+}
+.lr-ws-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- nav stack ---------- */
+.lr-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.lr-nav-item {
+  width: var(--ms-rail-w);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.lr-nav-box {
+  position: relative;
+  width: 36px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.85);
+  transition: background-color 80ms linear;
+}
+.lr-nav-item:hover .lr-nav-box,
+.lr-nav-box.holding {
+  background: var(--ms-chrome-hover);
+  color: var(--ms-chrome-text);
+}
+.lr-nav-item:active .lr-nav-box {
+  background: rgba(255, 255, 255, 0.3);
+}
+.lr-nav-box.active {
+  background: var(--ms-chrome-active);
+  color: var(--ms-chrome-text);
+}
+
+/* icon: hover pop + outline/filled crossfade */
+.lr-icon-wrap {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  transition: transform 150ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.lr-nav-item:hover .lr-icon-wrap {
+  transform: scale(1.12);
+}
+.lr-nav-item:active .lr-icon-wrap {
+  transform: scale(0.95);
+}
+.lr-icon-outline,
+.lr-icon-filled {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: opacity 80ms linear;
+}
+.lr-icon-filled {
+  opacity: 0;
+}
+.lr-nav-box.active .lr-icon-filled {
+  opacity: 1;
+}
+.lr-nav-box.active .lr-icon-outline {
+  opacity: 0;
+}
+
+.lr-label {
+  margin-top: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 13px;
+  color: rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+}
+.lr-nav-item:hover .lr-label {
+  color: var(--ms-chrome-text);
+}
+.lr-nav-item.is-active .lr-label {
+  color: var(--ms-chrome-text);
+  font-weight: 900;
+}
+
+/* ---------- badges ---------- */
+.lr-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--ms-red);
+  color: var(--ms-chrome-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 2px var(--ms-frame-bg);
+  animation: lr-badge-in 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.lr-dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ms-chrome-text);
+  box-shadow: 0 0 0 2px var(--ms-frame-bg);
+  animation: lr-badge-in 200ms cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.lr-dot-red {
+  background: var(--ms-red);
+}
+
+@keyframes lr-badge-in {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* ---------- create (+) button ---------- */
+.lr-plus-anchor {
+  margin-bottom: 16px;
+}
+.lr-plus {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ms-chrome-hover);
+  color: var(--ms-chrome-text);
+  transition: background-color 80ms linear, transform 100ms ease;
+}
+.lr-plus:hover,
+.lr-plus.open {
+  background: var(--ms-chrome-active);
+}
+.lr-plus:active {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0.96);
+}
+
+/* ---------- avatar button ---------- */
+.lr-avatar-btn {
+  display: block;
+  border-radius: 8px;
+  transition: box-shadow 100ms ease, transform 100ms ease;
+}
+.lr-avatar-btn:hover {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.4);
+}
+.lr-avatar-btn:active {
+  transform: scale(0.96);
+}
+
+/* ---------- popovers (workspace / more / create) ---------- */
+.lr-pop {
+  position: absolute;
+  /* 8px to the right of the 36px-wide button, whatever the anchor width:
+     50% of anchor + 18px (half button) + 8px gap */
+  left: calc(50% + 26px);
+  top: -4px;
+  min-width: 260px;
+  background: var(--ms-content-bg);
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px var(--ms-border), var(--ms-shadow-lg);
+  padding: 8px 0;
+  z-index: 800;
+  color: var(--ms-text);
+  font-size: 15px;
+  text-align: left;
+  animation: lr-pop-in 120ms ease-out;
+}
+/* the create menu sits near the rail bottom — open upward */
+.lr-plus-pop {
+  top: auto;
+  bottom: -4px;
+}
+
+@keyframes lr-pop-in {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.lr-pop-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 0 16px;
+  font-size: 15px;
+  color: var(--ms-text);
+  text-align: left;
+  white-space: nowrap;
+}
+.lr-pop-item:hover:not(:disabled) {
+  background: var(--ms-blue);
+  color: var(--ms-sidebar-text-active);
+}
+.lr-pop-item:disabled {
+  color: var(--ms-text-tertiary);
+  cursor: default;
+}
+.lr-pop-icon {
+  display: flex;
+  flex: none;
+  color: var(--ms-text-secondary);
+}
+.lr-pop-item:hover:not(:disabled) .lr-pop-icon {
+  color: var(--ms-sidebar-text-active);
+}
+
+.lr-pop-sep {
+  height: 1px;
+  background: var(--ms-border);
+  margin: 8px 0;
+}
+
+.lr-pop-hint {
+  margin-left: 4px;
+  font-size: 12px;
+  color: var(--ms-text-tertiary);
+}
+
+/* ---------- workspace popover rows ---------- */
+.lr-ws-pop {
+  min-width: 280px;
+}
+.lr-ws-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 16px;
+  text-align: left;
+}
+.lr-ws-row:hover {
+  background: var(--ms-hover);
+}
+.lr-ws-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ms-chrome-text);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.lr-ws-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.lr-ws-name {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 19px;
+  color: var(--ms-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lr-ws-url {
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--ms-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.lr-ws-check {
+  display: flex;
+  flex: none;
+  color: var(--ms-text);
+}
+.lr-ws-addtile {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ms-hover-strong);
+  color: var(--ms-text-secondary);
+}
+.lr-ws-addlabel {
+  font-size: 15px;
+  color: var(--ms-text);
+}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .lr-ws-btn,
+  .lr-icon-wrap,
+  .lr-plus,
+  .lr-avatar-btn {
+    transition: background-color 80ms linear, box-shadow 80ms linear;
+  }
+  .lr-ws-btn:hover,
+  .lr-ws-btn:active,
+  .lr-nav-item:hover .lr-icon-wrap,
+  .lr-nav-item:active .lr-icon-wrap,
+  .lr-plus:active,
+  .lr-avatar-btn:active {
+    transform: none;
+  }
+  .lr-pop,
+  .lr-badge,
+  .lr-dot {
+    animation: none;
+  }
+}

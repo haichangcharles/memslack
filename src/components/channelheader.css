@@ -1,0 +1,489 @@
+/* ============================================================
+   Channel header (channel + DM variants) + tabs/bookmarks bar.
+   Spec: spec/channel-header.md. Class prefix: chh-
+   ============================================================ */
+
+.chh {
+  position: relative;
+  z-index: 5;
+  flex: none;
+  background: var(--ms-content-bg);
+  border-bottom: 1px solid var(--ms-border);
+  /* local vars (derived from tokens where a token exists) */
+  --chh-star: #ecb22e; /* spec star-yellow: no --ms-* token exists for this */
+  --chh-focus: rgba(29, 155, 209, 0.6); /* spec focus ring (same family as global primitives) */
+  --chh-hover: color-mix(in srgb, var(--ms-text) 6%, transparent);
+  --chh-active: color-mix(in srgb, var(--ms-text) 10%, transparent);
+  --chh-hover-alt: color-mix(in srgb, var(--ms-text) 3%, var(--ms-content-bg));
+  --chh-green-press: color-mix(in srgb, var(--ms-green) 85%, var(--ms-text));
+}
+
+.chh button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ms-content-bg), 0 0 0 3px var(--chh-focus);
+}
+
+/* ------------------------------------------------ header row */
+.chh-row {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 12px 0 16px;
+}
+
+/* channel / DM name button */
+.chh-name {
+  height: 30px;
+  min-width: 80px;
+  max-width: 400px;
+  flex: 0 1 auto;
+  padding: 0 8px;
+  margin-left: -8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 1.3334;
+  color: var(--ms-text);
+  background: transparent;
+  border: none;
+}
+.chh-name:hover {
+  background: var(--chh-hover);
+}
+.chh-name:active {
+  background: var(--chh-active);
+}
+.chh-prefix {
+  flex: none;
+  margin-right: 1px;
+}
+.chh-lock {
+  flex: none;
+  margin-right: 2px;
+  color: var(--ms-text);
+}
+.chh-name-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.chh-chevron {
+  flex: none;
+  margin-left: 2px;
+}
+.chh-ext {
+  color: var(--ms-text-secondary);
+  flex: none;
+  margin-left: 4px;
+}
+
+/* DM variant of the name button */
+.chh-dm {
+  height: 36px;
+  gap: 8px;
+}
+
+/* Guest badge chip (external 1:1 DM counterpart) */
+.chh-guest {
+  flex: none;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 14px;
+  padding: 1px 5px;
+  border: 1px solid var(--ms-border-strong);
+  border-radius: 4px;
+  color: var(--ms-text-secondary);
+  margin-left: 2px;
+}
+
+/* DM status (emoji + text) */
+.chh-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.38;
+  color: var(--ms-text-secondary);
+}
+.chh-status-emoji {
+  font-size: 16px;
+  line-height: 1;
+  flex: none;
+}
+.chh-status-text {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* star toggle */
+.chh-star {
+  width: 26px;
+  height: 26px;
+  margin-left: 2px;
+  flex: none;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ms-text-secondary);
+}
+.chh-star:hover {
+  background: var(--chh-hover);
+  color: var(--ms-text);
+}
+.chh-star:active {
+  background: var(--chh-active);
+}
+.chh-star.is-starred,
+.chh-star.is-starred:hover {
+  color: var(--chh-star);
+}
+.chh-star-ic {
+  display: inline-flex;
+}
+.chh-pop {
+  animation: chh-star-pop 150ms ease;
+}
+@keyframes chh-star-pop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* topic */
+.chh-topic {
+  margin-left: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 22px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.38;
+  color: var(--ms-text-secondary);
+}
+.chh-topic:hover {
+  color: var(--ms-text);
+  text-decoration: underline;
+}
+/* long-topic tooltips may wrap */
+.chh-topic::after {
+  white-space: normal;
+  width: max-content;
+  max-width: 240px;
+  text-align: center;
+}
+
+/* ------------------------------------------------ right cluster */
+.chh-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex: none;
+}
+
+/* member facepile + count */
+.chh-members {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 2px 8px 2px 2px;
+  border: 1px solid var(--ms-border);
+  border-radius: 6px;
+  background: var(--ms-content-bg);
+  flex: none;
+}
+.chh-members:hover {
+  background: var(--chh-hover-alt);
+}
+.chh-members:hover .chh-count {
+  color: var(--ms-text);
+}
+.chh-members:active {
+  background: var(--chh-active);
+}
+.chh-pile {
+  display: inline-flex;
+  align-items: center;
+}
+.chh-face {
+  display: inline-flex;
+  position: relative;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px var(--ms-content-bg);
+}
+.chh-face + .chh-face {
+  margin-left: -6px;
+}
+.chh-count {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--ms-text-secondary);
+  margin-left: 8px;
+}
+
+/* huddle split button */
+.chh-huddle {
+  display: inline-flex;
+  align-items: stretch;
+  height: 28px;
+  border: 1px solid var(--ms-border-strong);
+  border-radius: 6px;
+  background: var(--ms-content-bg);
+  overflow: hidden;
+  flex: none;
+}
+.chh-huddle.is-disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+.chh-huddle-main {
+  width: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ms-text);
+}
+.chh-huddle-sep {
+  width: 1px;
+  flex: none;
+  background: var(--ms-border-strong);
+}
+.chh-huddle-caret {
+  width: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ms-text);
+}
+.chh-huddle-main:hover,
+.chh-huddle-caret:hover {
+  background: var(--chh-hover-alt);
+}
+.chh-huddle-main:active,
+.chh-huddle-caret:active {
+  background: var(--chh-active);
+}
+.chh-huddle.is-active {
+  background: var(--ms-green);
+  border-color: var(--ms-green);
+}
+.chh-huddle.is-active .chh-huddle-main,
+.chh-huddle.is-active .chh-huddle-caret {
+  color: var(--ms-chrome-text);
+}
+.chh-huddle.is-active .chh-huddle-sep {
+  background: color-mix(in srgb, var(--ms-chrome-text) 30%, transparent);
+}
+.chh-huddle.is-active .chh-huddle-main:hover,
+.chh-huddle.is-active .chh-huddle-caret:hover {
+  background: var(--ms-green-hover);
+}
+.chh-huddle.is-active .chh-huddle-main:active,
+.chh-huddle.is-active .chh-huddle-caret:active {
+  background: var(--chh-green-press);
+}
+
+/* ------------------------------------------------ tabs + bookmarks row */
+.chh-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 8px 0 16px;
+  gap: 4px;
+}
+.chh-tabset {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: none;
+}
+.chh-tab {
+  position: relative;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.38462;
+  color: var(--ms-text-secondary);
+}
+.chh-tab:hover {
+  background: var(--chh-hover);
+  color: var(--ms-text);
+}
+.chh-tab:active {
+  background: var(--chh-active);
+}
+.chh-tab.is-active {
+  color: var(--ms-text);
+  font-weight: 700;
+}
+.chh-tab.is-active:hover {
+  background: transparent;
+}
+.chh-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: -5px;
+  height: 2px;
+  border-radius: 1px 1px 0 0;
+  background: var(--ms-text);
+}
+.chh-vdiv {
+  width: 1px;
+  height: 20px;
+  flex: none;
+  background: var(--ms-border);
+  margin: 0 6px;
+}
+
+/* bookmark chips */
+.chh-bmwrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.chh-bm {
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 220px;
+  flex: none;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.38462;
+}
+.chh-bm:hover {
+  background: var(--chh-hover);
+}
+.chh-bm:active {
+  background: var(--chh-active);
+}
+.chh-bm-ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  font-size: 14px;
+  line-height: 1;
+  color: var(--ms-text-secondary);
+}
+.chh-bm-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ms-link);
+}
+.chh-bm:hover .chh-bm-label {
+  text-decoration: underline;
+}
+
+/* "+N more" + "Add a bookmark" chips */
+.chh-more,
+.chh-bm-add {
+  color: var(--ms-text-secondary);
+}
+.chh-more:hover,
+.chh-bm-add:hover {
+  background: var(--chh-hover);
+  color: var(--ms-text);
+}
+
+/* hidden measurement copy of all chips (for overflow math) */
+.chh-measure {
+  position: absolute;
+  top: -9999px;
+  left: 0;
+  display: flex;
+  gap: 4px;
+  visibility: hidden;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------ add-bookmark popover */
+.chh-bm-pop {
+  position: fixed;
+  z-index: 700;
+  width: 320px;
+  background: var(--ms-content-bg);
+  border: 1px solid var(--ms-border);
+  border-radius: 8px;
+  box-shadow: var(--ms-shadow-md);
+  padding: 16px;
+  animation: ms-pop-in 120ms ease;
+}
+.chh-bm-pop-title {
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--ms-text);
+}
+.chh-bm-field {
+  display: block;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ms-text);
+}
+.chh-bm-field > span {
+  display: block;
+  margin-bottom: 4px;
+}
+.chh-bm-input {
+  height: 32px;
+  font-size: 13px;
+  border-radius: 4px;
+}
+.chh-bm-pop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* ------------------------------------------------ narrow widths */
+@media (max-width: 920px) {
+  .chh-topic,
+  .chh-status,
+  .chh-count {
+    display: none;
+  }
+  .chh-members {
+    padding-right: 6px;
+  }
+}

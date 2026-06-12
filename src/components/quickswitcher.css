@@ -1,0 +1,202 @@
+/* ============================================================
+   Quick Switcher (⌘K) — centered jump modal. Prefix: qs-
+   ============================================================ */
+.qs-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--ms-overlay);
+  z-index: 650;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  animation: qs-fade 120ms ease;
+}
+@keyframes qs-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.qs-modal {
+  margin-top: 18vh;
+  width: min(700px, calc(100vw - 64px));
+  background: var(--ms-content-bg);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--ms-border), var(--ms-shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: qs-pop 120ms cubic-bezier(0.2, 0, 0.38, 0.9);
+}
+@keyframes qs-pop {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.qs-inputrow {
+  flex: none;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--ms-border);
+  color: var(--ms-text-secondary);
+}
+.qs-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--ms-text);
+  caret-color: var(--ms-text);
+  padding: 0;
+}
+.qs-input::placeholder {
+  color: var(--ms-text-tertiary);
+}
+.qs-clear {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ms-text-secondary);
+}
+.qs-clear:hover {
+  color: var(--ms-text);
+  background: var(--ms-hover);
+}
+
+.qs-list {
+  max-height: 440px;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+
+.qs-row {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 20px;
+  font-size: 15px;
+  color: var(--ms-text);
+  text-align: left;
+  cursor: pointer;
+}
+.qs-row-sel,
+.qs-row-sel:hover {
+  background: var(--ms-blue);
+  color: var(--ms-chrome-text);
+}
+.qs-glyph {
+  width: 20px;
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--ms-text-secondary);
+}
+.qs-row-sel .qs-glyph {
+  color: var(--ms-chrome-text);
+}
+.qs-name {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.qs-name b {
+  font-weight: 700;
+}
+.qs-unread {
+  font-weight: 900;
+}
+.qs-sub {
+  flex: none;
+  font-size: 13px;
+  color: var(--ms-text-secondary);
+}
+.qs-row-sel .qs-sub {
+  color: var(--ms-chrome-text-dim);
+}
+.qs-badge {
+  margin-left: auto;
+  flex: none;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--ms-red);
+  color: var(--ms-chrome-text);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.qs-row-sel .qs-badge {
+  background: var(--ms-content-bg);
+  color: var(--ms-blue);
+}
+
+.qs-empty {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  color: var(--ms-text-secondary);
+}
+
+.qs-footer {
+  flex: none;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+  border-top: 1px solid var(--ms-border);
+  background: var(--ms-hover);
+  font-size: 13px;
+  color: var(--ms-text-secondary);
+}
+.qs-footer-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.qs-kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  min-width: 20px;
+  padding: 0 4px;
+  background: var(--ms-content-bg);
+  border: 1px solid var(--ms-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ms-text-secondary);
+}
+.qs-protip {
+  margin-left: auto;
+  color: var(--ms-text-tertiary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width: 560px) {
+  .qs-protip {
+    display: none;
+  }
+}
