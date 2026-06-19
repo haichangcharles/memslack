@@ -17,6 +17,8 @@ import { ThreadsView } from './components/views/ThreadsView';
 import { LaterView } from './components/views/LaterView';
 import { DmsView } from './components/views/DmsView';
 import { DraftsView } from './components/views/DraftsView';
+import { InboxView } from './components/memgit/InboxView';
+import { ProjectView } from './components/memgit/ProjectView';
 
 export function App() {
   const booted = useStore((s) => s.booted);
@@ -66,6 +68,8 @@ function MainArea() {
   else if (view === 'dms') content = <DmsView />;
   else if (homePane === 'threads') content = <ThreadsView />;
   else if (homePane === 'drafts') content = <DraftsView />;
+  else if (homePane === 'memgit-inbox') content = <InboxView />;
+  else if (homePane === 'memgit-project') content = <ProjectView />;
   else content = <ChannelView />;
 
   return (

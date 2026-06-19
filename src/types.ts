@@ -71,6 +71,19 @@ export type MessageSubtype =
   | 'channel_name'
   | 'bot_message';
 
+/** Two AI surfaces (MemGit spec 7.2): 'system_card' = the workspace substrate speaking
+ *  (inline consensus notices); 'bot_card' = the MemGit bot persona (briefs, dispute cards). */
+export type MessageKind = 'user' | 'bot_card' | 'system_card';
+
+export type CardPayload =
+  | { card: 'node_extracted'; nodeRootId: ID; version: number }
+  | { card: 'propagation'; propagationId: ID }
+  | { card: 'propagation_public'; nodeRootId: ID; version: number; behindUserIds: ID[] }
+  | { card: 'debate_context'; propagationId: ID }
+  | { card: 'debate_context_public'; nodeRootId: ID; version: number }
+  | { card: 'disagreement_brief'; disputePropagationId: ID }
+  | { card: 'resolution_options'; disputePropagationId: ID };
+
 export interface Message {
   id: ID;
   channelId: ID;
@@ -89,6 +102,9 @@ export interface Message {
   files: FileAttachment[];
   isPinned: boolean;
   pinnedBy: ID | null;
+  /** absent = plain user message; cards carry IDs only and render from live state */
+  kind?: MessageKind;
+  cardPayload?: CardPayload;
 }
 
 export interface ReadState {
@@ -115,6 +131,125 @@ export interface Workspace {
   name: string;
   domain: string; // e.g. "memslack"
   iconColor: string;
+}
+
+// ============================================================
+// MemGit consensus layer (v0.2) — locked terminology from the MemGit spec.
+// ============================================================
+
+export type NodeType = 'decision' | 'constraint' | 'task' | 'fact' | 'question';
+export type NodeStatus = 'active' | 'superseded' | 'contested' | 'archived';
+export type EdgeRole = 'author' | 'affected' | 'informed';
+export type EdgeState = 'aligned' | 'unaware' | 'outdated';
+export type InterventionLevel = 'silent' | 'nudge' | 'interject';
+export type PropagationTrigger = 'node_created' | 'node_updated' | 'reference_detected' | 'debate_context';
+export type DisputeKind = 'correction' | 'goal_disagreement' | 'method_disagreement';
+
+export interface Project {
+  id: ID;
+  name: string;
+  description: string;
+  interventionLevel: InterventionLevel;
+  primaryChannelId: ID | null;
+  members: { userId: ID; responsibility: string }[];
+  createdAt: number;
+}
+
+/** One versioned statement of working consensus. Belongs to a project, never a chat space. */
+export interface ContextNode {
+  id: ID;
+  rootId: ID; // stable lineage id
+  projectId: ID | null; // null = unassigned, needs triage
+  statement: string;
+  type: NodeType;
+  version: number;
+  supersedesId: ID | null;
+  parentRootId: ID | null;
+  status: NodeStatus;
+  sourceChannelId: ID | null;
+  sourceMessageIds: ID[];
+  witnessUserIds: ID[];
+  createdByAi: boolean;
+  aiConfidence: number | null;
+  brief: string;
+  diffSummary: string | null;
+  provenance: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
+/** member × node-lineage relation; `aligned` only ever by witnessing or explicit confirm */
+export interface AwarenessEdge {
+  id: ID;
+  nodeRootId: ID;
+  userId: ID;
+  role: EdgeRole;
+  state: EdgeState;
+  rationale: string | null; // Op2 "why this reaches you", delivered in briefs
+  stateChangedAt: number;
+  createdAt: number;
+}
+
+export interface PropagationEvent {
+  id: ID;
+  nodeRootId: ID;
+  nodeVersion: number;
+  userId: ID;
+  trigger: PropagationTrigger;
+  level: 'nudge' | 'interject';
+  brief: string;
+  diffSummary: string | null;
+  sentAt: number;
+  respondedAt: number | null;
+  response: 'confirmed' | 'disputed' | null;
+  responseKind: DisputeKind | null;
+  responseComment: string | null;
+  disputeWithdrawnAt: number | null;
+  disagreementBrief: string | null;
+  resolutionOptions: string[] | null;
+}
+
+export interface NodeSummary {
+  node: ContextNode;
+  projectName: string | null;
+  myEdge: AwarenessEdge | null;
+  sourceVisible: boolean;
+}
+
+export interface InboxPayload {
+  pending: ({ propagation: PropagationEvent } & NodeSummary)[];
+  outdated: NodeSummary[];
+  informed: NodeSummary[];
+  recentlyAligned: NodeSummary[];
+  disputes: ({ propagation: PropagationEvent } & NodeSummary)[];
+  triage: ContextNode[];
+  pendingCount: number;
+}
+
+export interface ProjectNodeView {
+  node: ContextNode;
+  edges: { userId: ID; role: EdgeRole; state: EdgeState }[];
+  myEdge: AwarenessEdge | null;
+  sourceVisible: boolean;
+  history: { version: number; statement: string; createdAt: number; createdByAi: boolean; provenance: string }[];
+  openDisputes: number;
+}
+
+export interface ProjectPayload {
+  project: Project;
+  nodes: ProjectNodeView[];
+}
+
+export interface MemGitBootstrap {
+  botUserId: ID | null;
+  llm: { backend: string; model: string };
+  projects: Project[];
+  pendingCount: number;
+}
+
+export interface HydratePayload {
+  propagations: Record<ID, PropagationEvent>;
+  nodes: Record<ID, NodeSummary & { myPending: ID[] }>;
 }
 
 // ---------- API payloads ----------
@@ -147,7 +282,8 @@ export type ServerEvent =
   | { type: 'user.updated'; user: User }
   | { type: 'presence'; userId: ID; presence: 'active' | 'away' }
   | { type: 'typing'; channelId: ID; threadRootId: ID | null; userId: ID }
-  | { type: 'read.updated'; userId: ID; readState: ReadState };
+  | { type: 'read.updated'; userId: ID; readState: ReadState }
+  | { type: 'memgit.updated' };
 
 // client -> server
 export type ClientEvent =

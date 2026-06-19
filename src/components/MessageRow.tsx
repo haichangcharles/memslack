@@ -14,6 +14,7 @@ import { renderMrkdwn, userLabel } from '../lib/format';
 import type { FormatCtx } from '../lib/format';
 import { fmtTime, fmtRelative, dayKey } from '../lib/time';
 import type { FileAttachment, ID, Message, Reaction, User } from '../types';
+import { MemGitCardRow } from './memgit/MemGitCard';
 import './messages.css';
 
 export interface MessageRowProps {
@@ -79,6 +80,8 @@ function isCompact(
 ): boolean {
   if (showChannel || !prevMessage) return false;
   if (message.subtype || prevMessage.subtype) return false;
+  // MemGit cards render their own full rows and never group
+  if ((message.kind && message.kind !== 'user') || (prevMessage.kind && prevMessage.kind !== 'user')) return false;
   if (prevMessage.userId !== message.userId) return false;
   if (dayKey(prevMessage.ts) !== dayKey(message.ts)) return false;
   if (message.ts - prevMessage.ts >= FIVE_MIN) return false;
@@ -478,6 +481,12 @@ export function MessageRow({ message, prevMessage, inThread, showChannel }: Mess
       onClose={() => setPicker(null)}
     />
   );
+
+  // ============================================================ MemGit cards
+  // (the two AI surfaces — spec 7.2: substrate system_card / persona bot_card)
+  if (message.kind === 'system_card' || message.kind === 'bot_card') {
+    return <MemGitCardRow message={message} />;
+  }
 
   // ============================================================ system rows
   if (isSystem) {

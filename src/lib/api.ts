@@ -1,6 +1,7 @@
 import type {
-  BootstrapResponse, Channel, Draft, FileAttachment, ID, Message,
-  ReadState, SavedItem, SearchResults, User, UserStatus,
+  AwarenessEdge, BootstrapResponse, Channel, ContextNode, DisputeKind, Draft, FileAttachment,
+  HydratePayload, ID, InboxPayload, InterventionLevel, MemGitBootstrap, Message, NodeType,
+  Project, ProjectPayload, PropagationEvent, ReadState, SavedItem, SearchResults, User, UserStatus,
 } from '../types';
 
 async function http<T>(method: string, url: string, body?: unknown): Promise<T> {
@@ -67,4 +68,53 @@ export const api = {
     http<SearchResults>('GET', `/api/search?q=${encodeURIComponent(q)}&userId=${encodeURIComponent(userId)}`),
 
   allChannels: () => http<{ channels: Channel[]; memberCounts: Record<ID, number> }>('GET', '/api/channels'),
+
+  // ---------- MemGit consensus layer ----------
+  memgit: {
+    bootstrap: (userId: ID) =>
+      http<MemGitBootstrap>('GET', `/api/memgit/bootstrap?userId=${encodeURIComponent(userId)}`),
+
+    inbox: (userId: ID, silent?: boolean) =>
+      http<InboxPayload>('GET', `/api/memgit/inbox?userId=${encodeURIComponent(userId)}${silent ? '&silent=1' : ''}`),
+
+    project: (projectId: ID, userId: ID) =>
+      http<ProjectPayload>('GET', `/api/memgit/projects/${projectId}?userId=${encodeURIComponent(userId)}`),
+
+    setInterventionLevel: (projectId: ID, interventionLevel: InterventionLevel) =>
+      http<{ project: Project }>('PATCH', `/api/memgit/projects/${projectId}`, { interventionLevel }),
+
+    hydrate: (userId: ID, propagationIds: ID[], nodeRootIds: ID[]) =>
+      http<HydratePayload>('POST', '/api/memgit/hydrate', { userId, propagationIds, nodeRootIds }),
+
+    respond: (propagationId: ID, p: { userId: ID; response: 'confirmed' | 'disputed'; responseKind?: DisputeKind; comment?: string }) =>
+      http<{ row: PropagationEvent }>('POST', `/api/memgit/propagations/${propagationId}/respond`, p),
+
+    withdraw: (propagationId: ID, userId: ID) =>
+      http<{ row: PropagationEvent }>('POST', `/api/memgit/propagations/${propagationId}/withdraw`, { userId }),
+
+    requestOptions: (propagationId: ID, userId: ID) =>
+      http<{ options: string[] }>('POST', `/api/memgit/propagations/${propagationId}/options`, { userId }),
+
+    selfConfirm: (nodeRootId: ID, userId: ID) =>
+      http<{ edge: AwarenessEdge }>('POST', '/api/memgit/edges/self-confirm', { nodeRootId, userId }),
+
+    recordConsensus: (p: { userId: ID; projectId: ID; statement: string; type: NodeType; parentRootId?: ID | null }) =>
+      http<{ node: ContextNode }>('POST', '/api/memgit/nodes', p),
+
+    editNode: (rootId: ID, userId: ID, statement: string) =>
+      http<{ node: ContextNode }>('PATCH', `/api/memgit/nodes/${rootId}`, { userId, statement }),
+
+    archiveNode: (rootId: ID, userId: ID) =>
+      http<{ node: ContextNode }>('POST', `/api/memgit/nodes/${rootId}/archive`, { userId }),
+
+    assignProject: (rootId: ID, userId: ID, projectId: ID) =>
+      http<{ node: ContextNode }>('POST', `/api/memgit/nodes/${rootId}/assign`, { userId, projectId }),
+
+    tick: () => http<{ processed?: number }>('POST', '/api/memgit/tick', {}),
+
+    status: () => http<{ llm: { backend: string; model: string }; lastTickAt: number | null; lastError: string | null }>('GET', '/api/memgit/status'),
+
+    log: (userId: ID, action: string, entityType?: string, entityId?: ID) =>
+      http<{ ok: true }>('POST', '/api/memgit/log', { userId, action, entityType, entityId }),
+  },
 };

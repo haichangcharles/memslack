@@ -1,5 +1,7 @@
 // MemSlack server — Express REST API + WebSocket realtime + JSON file persistence.
 // Zero native deps. Runs on http://localhost:3190 (vite proxies /api and /ws to it).
+// v0.2 adds the MemGit consensus layer (server/memgit/*): a background AI that watches
+// conversations, versions team consensus, and briefs whoever is behind.
 import express from 'express';
 import { createServer } from 'node:http';
 import { WebSocketServer } from 'ws';
@@ -7,6 +9,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
+import { createEngine } from './memgit/engine.mjs';
+import { mountMemGitRoutes } from './memgit/routes.mjs';
+import { ensureMemGitSeed } from './memgit/seed.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DB_PATH = path.join(__dirname, 'db.json');
@@ -21,10 +26,12 @@ let db;
 async function loadDb() {
   if (fs.existsSync(DB_PATH)) {
     db = JSON.parse(fs.readFileSync(DB_PATH, 'utf8'));
-    return;
+  } else {
+    const { buildSeedAsync } = await import('./seed.mjs');
+    db = await buildSeedAsync();
   }
-  const { buildSeedAsync } = await import('./seed.mjs');
-  db = await buildSeedAsync();
+  // layer the MemGit consensus world on top (idempotent; works for old db.json too)
+  ensureMemGitSeed(db);
   saveNow();
 }
 
@@ -130,10 +137,14 @@ app.get('/api/channels/:id/messages', (req, res) => {
   res.json({ messages: msgs });
 });
 
-app.post('/api/messages', (req, res) => {
-  const { channelId, userId, text, threadRootId = null, files = [], alsoSendToChannel = false, subtype = null } = req.body;
+/**
+ * Create + persist + broadcast a message. Shared by the REST route and the MemGit
+ * engine (system cards, bot DM briefs, interject posts) so unread/mention accounting
+ * stays identical for human and AI speech.
+ */
+function postMessage({ channelId, userId, text, threadRootId = null, files = [], alsoSendToChannel = false, subtype = null, kind = 'user', cardPayload = null }) {
   const channel = getChannel(channelId);
-  if (!channel) return res.status(404).json({ error: 'unknown channel' });
+  if (!channel) return null;
   const msg = {
     id: newId('M'),
     channelId,
@@ -152,6 +163,10 @@ app.post('/api/messages', (req, res) => {
     isPinned: false,
     pinnedBy: null,
   };
+  if (kind !== 'user') {
+    msg.kind = kind; // 'system_card' = the workspace substrate; 'bot_card' = the MemGit persona
+    msg.cardPayload = cardPayload;
+  }
   db.messages.push(msg);
 
   let updatedRoot = null;
@@ -165,16 +180,18 @@ app.post('/api/messages', (req, res) => {
     }
   }
 
-  // unread/mention accounting for other members
-  const audience = channel.kind === 'channel' && !channel.isPrivate
-    ? db.users.map((u) => u.id)
-    : channel.memberIds;
-  for (const uid of audience) {
-    if (uid === userId) continue;
-    const rs = readStateFor(uid, channelId);
-    const isDm = channel.kind !== 'channel';
-    const inThreadOnly = !!threadRootId && !alsoSendToChannel;
-    if (!inThreadOnly && (isDm || mentionsUser(msg.text, uid))) rs.mentionCount += 1;
+  // unread/mention accounting for other members (system cards stay silent)
+  if (kind !== 'system_card') {
+    const audience = channel.kind === 'channel' && !channel.isPrivate
+      ? db.users.map((u) => u.id)
+      : channel.memberIds;
+    for (const uid of audience) {
+      if (uid === userId) continue;
+      const rs = readStateFor(uid, channelId);
+      const isDm = channel.kind !== 'channel';
+      const inThreadOnly = !!threadRootId && !alsoSendToChannel;
+      if (!inThreadOnly && (isDm || mentionsUser(msg.text, uid))) rs.mentionCount += 1;
+    }
   }
 
   // author has read their own message
@@ -184,6 +201,15 @@ app.post('/api/messages', (req, res) => {
   save();
   broadcast({ type: 'message.new', message: msg });
   if (updatedRoot) broadcast({ type: 'message.updated', message: updatedRoot });
+  return msg;
+}
+
+app.post('/api/messages', (req, res) => {
+  const { channelId, userId, text, threadRootId = null, files = [], alsoSendToChannel = false, subtype = null } = req.body;
+  const channel = getChannel(channelId);
+  if (!channel) return res.status(404).json({ error: 'unknown channel' });
+  const msg = postMessage({ channelId, userId, text, threadRootId, files, alsoSendToChannel, subtype });
+  memgit.maybeBotReply(channel, msg); // fixed pointer-to-inbox reply when humans chat at the bot
   res.json({ message: msg });
 });
 
@@ -468,6 +494,18 @@ app.get('/api/channels', (req, res) => {
   res.json({ channels, memberCounts: counts });
 });
 
+// ---------------------------------------------------------------- MemGit (consensus layer)
+const memgit = createEngine({
+  getDb: () => db,
+  save,
+  broadcast: (evt) => broadcast(evt),
+  postMessage,
+  newId,
+  getUser,
+  getChannel,
+});
+mountMemGitRoutes(app, memgit);
+
 // ---------------------------------------------------------------- boot
 await loadDb();
 
@@ -503,4 +541,5 @@ wss.on('connection', (ws) => {
 
 httpServer.listen(PORT, () => {
   console.log(`MemSlack server listening on http://localhost:${PORT}`);
+  memgit.startWorker();
 });

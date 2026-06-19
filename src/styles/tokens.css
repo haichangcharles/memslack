@@ -71,4 +71,20 @@
   --ms-sidebar-w: 260px;
   --ms-channel-header-h: 49px;
   --ms-right-panel-w: 400px;
+
+  /* ============================================================
+     MemGit awareness encoding (spec 9.7) — InfoVis-swappable.
+     Every MemGit state/type color MUST reference these tokens. */
+  --mg-state-aligned: #16a34a;
+  --mg-state-unaware: #9ca3af;
+  --mg-state-outdated: #d97706;
+  --mg-status-contested: #dc2626;
+  --mg-type-decision: #7c3aed;
+  --mg-type-constraint: #d97706;
+  --mg-type-task: #2563eb;
+  --mg-type-fact: #0d9488;
+  --mg-type-question: #db2777;
+  --mg-card-bg: #fcfbfc;
+  --mg-card-border: rgba(29, 28, 29, 0.16);
+  --mg-bot: #0e9888;
 }

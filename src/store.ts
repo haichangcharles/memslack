@@ -7,11 +7,29 @@ import { create } from 'zustand';
 import { api } from './lib/api';
 import { startRealtime, sendTyping } from './lib/ws';
 import type {
-  Channel, Draft, FileAttachment, ID, Message, ReadState,
-  SavedItem, SearchResults, ServerEvent, User, UserStatus, Workspace,
+  Channel, ContextNode, DisputeKind, Draft, FileAttachment, HydratePayload, ID, InboxPayload,
+  InterventionLevel, Message, NodeSummary, NodeType, Project, ProjectPayload, PropagationEvent,
+  ReadState, SavedItem, SearchResults, ServerEvent, User, UserStatus, Workspace,
 } from './types';
 
 export type MainView = 'home' | 'dms' | 'activity' | 'later' | 'drafts' | 'more';
+
+export type HomePane = 'channel' | 'threads' | 'drafts' | 'huddles' | 'memgit-inbox' | 'memgit-project';
+
+export interface MemGitState {
+  booted: boolean;
+  botUserId: ID | null;
+  llm: { backend: string; model: string } | null;
+  projects: Project[];
+  pendingCount: number;
+  inbox: InboxPayload | null;
+  projectData: Record<ID, ProjectPayload | undefined>;
+  /** live card state, hydrated by id (cards carry IDs only — spec 7.3) */
+  propagations: Record<ID, PropagationEvent | undefined>;
+  nodeSummaries: Record<ID, (NodeSummary & { myPending: ID[] }) | undefined>;
+  /** bumped on every memgit.updated broadcast; views refetch off it */
+  version: number;
+}
 
 export type RightPanel =
   | { kind: 'thread'; channelId: ID; rootId: ID }
@@ -61,9 +79,11 @@ interface StoreState {
   // ---- UI ----
   view: MainView;
   /** what the home content pane shows: a channel, or a sidebar special item */
-  homePane: 'channel' | 'threads' | 'drafts' | 'huddles';
-  selectHomePane: (p: 'channel' | 'threads' | 'drafts' | 'huddles') => void;
+  homePane: HomePane;
+  selectHomePane: (p: HomePane) => void;
   activeChannelId: ID | null;
+  /** which project the memgit-project pane shows */
+  activeProjectId: ID | null;
   rightPanel: RightPanel;
   modal: Modal;
   quickSwitcherOpen: boolean;
@@ -122,6 +142,25 @@ interface StoreState {
   runSearchPage: (q: string) => Promise<void>;
 
   handleServerEvent: (evt: ServerEvent) => void;
+
+  // ---- MemGit ----
+  memgit: MemGitState;
+  memgitBoot: () => Promise<void>;
+  /** refetch bootstrap + whatever memgit pane is open (debounced by caller) */
+  memgitRefresh: () => Promise<void>;
+  openMemgitInbox: () => void;
+  openMemgitProject: (projectId: ID) => void;
+  hydrateCards: (propagationIds: ID[], nodeRootIds: ID[]) => void;
+  respondPropagation: (id: ID, response: 'confirmed' | 'disputed', responseKind?: DisputeKind, comment?: string) => Promise<void>;
+  withdrawDispute: (id: ID) => Promise<void>;
+  requestOptions: (id: ID) => Promise<void>;
+  selfConfirmEdge: (nodeRootId: ID) => Promise<void>;
+  recordConsensus: (p: { projectId: ID; statement: string; type: NodeType; parentRootId?: ID | null }) => Promise<void>;
+  editNode: (rootId: ID, statement: string) => Promise<void>;
+  archiveNode: (rootId: ID) => Promise<void>;
+  assignNodeProject: (rootId: ID, projectId: ID) => Promise<void>;
+  setInterventionLevel: (projectId: ID, level: InterventionLevel) => Promise<void>;
+  memgitForceTick: () => Promise<void>;
 }
 
 const EMPTY_WORKSPACE: Workspace = { id: '', name: '', domain: '', iconColor: '#611f69' };
@@ -146,6 +185,10 @@ export function mentionsMe(text: string, meId: ID): boolean {
 
 let draftTimers: Record<string, ReturnType<typeof setTimeout>> = {};
 
+// hydration batching: many cards mount at once -> one /hydrate round-trip
+const hydrateQueue = { p: new Set<ID>(), n: new Set<ID>(), timer: null as ReturnType<typeof setTimeout> | null };
+let memgitRefreshTimer: ReturnType<typeof setTimeout> | null = null;
+
 export const useStore = create<StoreState>((set, get) => ({
   booted: false,
   meId: '',
@@ -165,6 +208,7 @@ export const useStore = create<StoreState>((set, get) => ({
   homePane: 'channel',
   selectHomePane: (p) => set({ homePane: p, rightPanel: null }),
   activeChannelId: null,
+  activeProjectId: null,
   rightPanel: null,
   modal: null,
   quickSwitcherOpen: false,
@@ -205,6 +249,7 @@ export const useStore = create<StoreState>((set, get) => ({
     });
 
     startRealtime(data.me.id, (evt) => get().handleServerEvent(evt));
+    void get().memgitBoot();
 
     // open #general (or first channel) by default
     const general = data.channels.find((c) => c.isGeneral) ?? data.channels.find((c) => c.kind === 'channel');
@@ -568,7 +613,164 @@ export const useStore = create<StoreState>((set, get) => ({
         }));
         break;
       }
+      case 'memgit.updated': {
+        // consensus layer changed somewhere — debounce a refetch of whatever is visible
+        if (memgitRefreshTimer) clearTimeout(memgitRefreshTimer);
+        memgitRefreshTimer = setTimeout(() => {
+          memgitRefreshTimer = null;
+          void get().memgitRefresh();
+        }, 300);
+        break;
+      }
     }
+  },
+
+  // ------------------------------------------------------------ MemGit
+  memgit: {
+    booted: false,
+    botUserId: null,
+    llm: null,
+    projects: [],
+    pendingCount: 0,
+    inbox: null,
+    projectData: {},
+    propagations: {},
+    nodeSummaries: {},
+    version: 0,
+  },
+
+  memgitBoot: async () => {
+    try {
+      const data = await api.memgit.bootstrap(get().meId);
+      set((s) => ({
+        memgit: {
+          ...s.memgit, booted: true, botUserId: data.botUserId, llm: data.llm,
+          projects: data.projects, pendingCount: data.pendingCount,
+        },
+      }));
+    } catch {
+      /* memgit layer unavailable — chat still works */
+    }
+  },
+
+  memgitRefresh: async () => {
+    const { meId, homePane, activeProjectId } = get();
+    if (!meId) return;
+    try {
+      const data = await api.memgit.bootstrap(meId);
+      set((s) => ({
+        memgit: {
+          ...s.memgit, botUserId: data.botUserId, llm: data.llm, projects: data.projects,
+          pendingCount: data.pendingCount, version: s.memgit.version + 1,
+          // card caches are id-keyed live state: drop so visible cards re-hydrate
+          propagations: {}, nodeSummaries: {},
+        },
+      }));
+      if (homePane === 'memgit-inbox') {
+        const inbox = await api.memgit.inbox(meId, true);
+        set((s) => ({ memgit: { ...s.memgit, inbox, pendingCount: inbox.pendingCount } }));
+      } else if (homePane === 'memgit-project' && activeProjectId) {
+        const pd = await api.memgit.project(activeProjectId, meId);
+        set((s) => ({ memgit: { ...s.memgit, projectData: { ...s.memgit.projectData, [activeProjectId]: pd } } }));
+      }
+    } catch {
+      /* transient */
+    }
+  },
+
+  openMemgitInbox: () => {
+    set({ view: 'home', homePane: 'memgit-inbox', rightPanel: null, search: { ...get().search, pageQuery: null, pageResults: null, open: false } });
+    void (async () => {
+      try {
+        const inbox = await api.memgit.inbox(get().meId);
+        set((s) => ({ memgit: { ...s.memgit, inbox, pendingCount: inbox.pendingCount } }));
+      } catch { /* transient */ }
+    })();
+  },
+
+  openMemgitProject: (projectId) => {
+    set({ view: 'home', homePane: 'memgit-project', activeProjectId: projectId, rightPanel: null, search: { ...get().search, pageQuery: null, pageResults: null, open: false } });
+    void (async () => {
+      try {
+        const pd = await api.memgit.project(projectId, get().meId);
+        set((s) => ({ memgit: { ...s.memgit, projectData: { ...s.memgit.projectData, [projectId]: pd } } }));
+      } catch { /* transient */ }
+    })();
+  },
+
+  hydrateCards: (propagationIds, nodeRootIds) => {
+    for (const id of propagationIds) hydrateQueue.p.add(id);
+    for (const id of nodeRootIds) hydrateQueue.n.add(id);
+    if (hydrateQueue.timer) return;
+    hydrateQueue.timer = setTimeout(() => {
+      const p = [...hydrateQueue.p];
+      const n = [...hydrateQueue.n];
+      hydrateQueue.p.clear();
+      hydrateQueue.n.clear();
+      hydrateQueue.timer = null;
+      if (!p.length && !n.length) return;
+      void api.memgit.hydrate(get().meId, p, n).then((data: HydratePayload) => {
+        set((s) => ({
+          memgit: {
+            ...s.memgit,
+            propagations: { ...s.memgit.propagations, ...data.propagations },
+            nodeSummaries: { ...s.memgit.nodeSummaries, ...data.nodes },
+          },
+        }));
+      }).catch(() => undefined);
+    }, 40);
+  },
+
+  respondPropagation: async (id, response, responseKind, comment) => {
+    const { row } = await api.memgit.respond(id, { userId: get().meId, response, responseKind, comment });
+    set((s) => ({ memgit: { ...s.memgit, propagations: { ...s.memgit.propagations, [id]: row } } }));
+    await get().memgitRefresh();
+  },
+
+  withdrawDispute: async (id) => {
+    const { row } = await api.memgit.withdraw(id, get().meId);
+    set((s) => ({ memgit: { ...s.memgit, propagations: { ...s.memgit.propagations, [id]: row } } }));
+    await get().memgitRefresh();
+  },
+
+  requestOptions: async (id) => {
+    await api.memgit.requestOptions(id, get().meId);
+    await get().memgitRefresh();
+  },
+
+  selfConfirmEdge: async (nodeRootId) => {
+    await api.memgit.selfConfirm(nodeRootId, get().meId);
+    await get().memgitRefresh();
+  },
+
+  recordConsensus: async (p) => {
+    await api.memgit.recordConsensus({ ...p, userId: get().meId });
+    await get().memgitRefresh();
+  },
+
+  editNode: async (rootId, statement) => {
+    await api.memgit.editNode(rootId, get().meId, statement);
+    await get().memgitRefresh();
+  },
+
+  archiveNode: async (rootId) => {
+    await api.memgit.archiveNode(rootId, get().meId);
+    await get().memgitRefresh();
+  },
+
+  assignNodeProject: async (rootId, projectId) => {
+    await api.memgit.assignProject(rootId, get().meId, projectId);
+    await get().memgitRefresh();
+  },
+
+  setInterventionLevel: async (projectId, level) => {
+    await api.memgit.setInterventionLevel(projectId, level);
+    await get().memgitRefresh();
+  },
+
+  memgitForceTick: async () => {
+    await api.memgit.tick();
+    await get().memgitRefresh();
   },
 }));
 

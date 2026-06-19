@@ -176,6 +176,13 @@ export function Sidebar() {
   const markChannelRead = useStore((s) => s.markChannelRead);
   const leaveChannel = useStore((s) => s.leaveChannel);
 
+  // MemGit consensus layer
+  const mgProjects = useStore((s) => s.memgit.projects);
+  const mgPending = useStore((s) => s.memgit.pendingCount);
+  const activeProjectId = useStore((s) => s.activeProjectId);
+  const openMemgitInbox = useStore((s) => s.openMemgitInbox);
+  const openMemgitProject = useStore((s) => s.openMemgitProject);
+
   // localStorage-backed muted / starred sets (re-read every render; bump on change)
   const [, bump] = useReducer((x: number) => x + 1, 0);
   useEffect(() => {
@@ -469,7 +476,59 @@ export function Sidebar() {
             <span className="sb-row-label">Drafts &amp; sent</span>
             {drafts.length > 0 && <span className="sb-count">{drafts.length}</span>}
           </button>
+          <button
+            role="treeitem"
+            aria-selected={homePane === 'memgit-inbox'}
+            className={`sb-row sb-special ${homePane === 'memgit-inbox' ? 'selected' : ''} ${mgPending > 0 ? 'unread' : ''}`}
+            data-tip="What the team settled that you haven't confirmed"
+            onClick={() => openMemgitInbox()}
+          >
+            <span className="sb-row-icon">
+              <Icon name="check-circle" size={18} />
+            </span>
+            <span className="sb-row-label">Alignment inbox</span>
+            {badge(mgPending)}
+          </button>
         </div>
+
+        {/* ---------------- Projects (MemGit consensus) ---------------- */}
+        {mgProjects.length > 0 && (
+          <div className={`sb-section ${sectionCollapsed['memgit'] ? 'collapsed' : ''}`}>
+            <div
+              className="sb-section-header"
+              onClick={() => toggleSection('memgit')}
+              role="button"
+              aria-expanded={!sectionCollapsed['memgit']}
+            >
+              <span className="sb-caret">
+                <Icon name="chevron-down" size={14} />
+              </span>
+              <span className="sb-section-label">Projects</span>
+            </div>
+            <div className="sb-section-body" aria-hidden={!!sectionCollapsed['memgit']}>
+              <div className="sb-section-body-inner">
+                {mgProjects.map((p) => (
+                  <button
+                    key={p.id}
+                    role="treeitem"
+                    aria-selected={homePane === 'memgit-project' && activeProjectId === p.id}
+                    className={`sb-row ${homePane === 'memgit-project' && activeProjectId === p.id ? 'selected' : ''}`}
+                    data-tip={p.description}
+                    onClick={() => openMemgitProject(p.id)}
+                  >
+                    <span className="sb-row-icon mg-sb-icon">
+                      <svg width={15} height={15} viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" d="M10 2.8 16.6 6.6v6.8L10 17.2 3.4 13.4V6.6Z" />
+                        <circle cx="10" cy="10" r="2" fill="currentColor" />
+                      </svg>
+                    </span>
+                    <span className="sb-row-label">{p.name}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* ---------------- Channels section ---------------- */}
         <div className={`sb-section ${channelsCollapsed ? 'collapsed' : ''}`}>
